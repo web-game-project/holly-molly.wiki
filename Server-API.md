@@ -714,4 +714,83 @@ result | string | 성공 여부
 }
 ```
 ## 18. 세트 시작
+메소드 | 경로 | 설명
+---- | ---- | ----
+POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+
+1. request parameter
+
+속성 | 타입 | 필수 | 설명
+---- | ---- | ---- | ----
+room-start-row | integer | 선택 | 페이지 번호
+mode | string | 선택 | 모드 (easy / hard)
+room-start-member-cnt | integer | 선택 | 인원
+
+2. request body
+
+속성 | 타입 | 설명
+---- | ---- | ----
+name | string | 사용자가 입력한 이름
+
+3. response
+
+status code : 200
+
+속성 | 타입 | 설명
+---- | ---- | ----
+result | string | 성공 여부
+
+4. request 예제
+```javascript
+{
+    "name": "test"
+}
+```
+
+5. response 예제
+```javascript
+{
+    "result": "success"
+}
+```
+
 ## 19. 비정상 종료
+메소드 | 경로 | 설명
+---- | ---- | ----
+POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+
+1. request parameter
+
+속성 | 타입 | 필수 | 설명
+---- | ---- | ---- | ----
+room-start-row | integer | 선택 | 페이지 번호
+mode | string | 선택 | 모드 (easy / hard)
+room-start-member-cnt | integer | 선택 | 인원
+
+2. request body
+
+속성 | 타입 | 설명
+---- | ---- | ----
+name | string | 사용자가 입력한 이름
+
+3. response
+
+status code : 200
+
+속성 | 타입 | 설명
+---- | ---- | ----
+result | string | 성공 여부
+
+4. request 예제
+```javascript
+{
+    "name": "test"
+}
+```
+
+5. response 예제
+```javascript
+{
+    "result": "success"
+}
+```
