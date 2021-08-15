@@ -1,7 +1,7 @@
 ## Sammary
 Event Name | Function 
 ---- | ----
-이벤트명 | 기능명(#기능명)
+이벤트명 | [기능명](#기능명)
 
 ## 기능명
 Name | Description  
