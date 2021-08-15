@@ -24,6 +24,8 @@
 18| POST | /next-game-set | [세트 시작](#18-세트-시작)|
 19| DELETE | /abnormal-termination/{user-idx} | [비정상 종료](#19-비정상-종료)|
 
+<br>
+
 ## 1. 아이디 생성 및 접속
 Method | Path| Description
 ---- | ---- | ----
@@ -50,24 +52,23 @@ status code : 200
 
 5. response 예제
 
+<br>
+
 ## 2. 방 리스트 조회
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+GET | /room-list | 필터링을 통해 대기실(방) 리스트 조회
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
+room-mode | query | string | false | 들어가고자 하는 방의 조건(난이도)(easy / hard)
+room-start-member-cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
 
 2. request body
 
-Name | Type | Description
----- | ---- | ----
-name | string | 사용자가 입력한 이름
 
 3. response
 
@@ -75,248 +76,326 @@ status code : 200
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+total_room_cnt | number | 전체 대기실 개수
+room_list[] | list | 해당 페이지에 표시할 대기실 리스트
+room_list[].room_idx | number | 게임 대기실 번호
+room_list[].room_name | string | 게임 대기실 제목
+room_list[].room_mode | string | 게임 대기실 난이도
+room_list[].room_start_member_cnt | number | 게임 시작 인원(정원)
+room_list[].room_current_member_cnt | number | 현재 대기실 인원
+room_list[].game_status | string | 대기실 상태(게임중/대기중)
 
 4. request 예제
 ```javascript
-{
-    "name": "test"
-}
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+    "total_room_cnt": 25,
+    "room_list":
+        [{"room_idx":1, "room_name":"어서와", "room_mode":"easy", "room_start_member_cnt":5, "room_current_member_cnt":4, "game_status":"waiting"}, 
+         {"room_idx":2, "room_name":"초보환영", "room_mode":"hard", "room_start_member_cnt":4, "room_current_member_cnt":2, "game_status":"playing"}]
 }
 ```
 
 ## 3. 방 생성
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+POST | /room-creation | 게임 대기실 생성
 
 1. request parameter
 
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+room_name | string | 게임 대기실 이름
+room_mode | string | 게임 대기실 난이도
+room_private | string | 게임 대기실 비밀방/공개방
+room_start_member_cnt | number | 게임 시작 인원(정원)
 
 3. response
 
-status code : 200
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+room_idx | number | 생성된 방의 인덱스
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "room_name": "초보자 환영",
+    "room_mode": "easy",
+    "room_private": "public",
+    "room_start_member_cnt": 5
 }
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+    "room_idx": "1"
 }
 ```
 
 ## 4. 방 접속(클릭)
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+POST | /room-entrance-idx | 대기실 리스트에서 특정 대기실을 클릭하여 대기실에 접속 하였을 때
 
 1. request parameter
 
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+room_idx | number | 들어가고자 하는 방의 인덱스
 
 3. response
 
-status code : 200
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+room_idx | number | 대기실 인덱스
+room_start_member_cnt | number | 게임 시작 인원(정원)
+room_current_member_cnt | number | 게임 현재 인원
+leader_idx | number | 방장 인덱스
+waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
+waiting_room_member_list[].user_idx | number | 회원의 인덱스
+waiting_room_member_list[].user_name | string | 회원의 이름
+waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
+
+
+status code : 202
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거나, 게임이 이미 시작한 경우)
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "room_idx": 2
 }
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+   "room_idx" : 2,
+   "room_start_member_cnt" : 6,
+   "room_current_member_cnt":4,
+   "leader_idx":3, 
+   "waiting_room_member_list":
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1}]
 }
 ```
 
 ## 5. 방 접속(코드)
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+POST | /room-entrance-code | 특정 대기실의 코드를 통해 대기실에 접속 하였을 때
 
 1. request parameter
-
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+room_code | string | 들어가고자 하는 방의 코드
 
 3. response
 
-status code : 200
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+room_idx | number | 대기실 인덱스
+room_start_member_cnt | number | 게임 시작 인원(정원)
+room_current_member_cnt | number | 게임 현재 인원
+leader_idx | number | 방장 인덱스
+waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
+waiting_room_member_list[].user_idx | number | 회원의 인덱스
+waiting_room_member_list[].user_name | string | 회원의 이름
+waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
+
+
+status code : 202
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거나, 게임이 이미 시작한 경우)
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "room_code": "X24PDFM"
 }
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+   "room_idx" : 2,
+   "room_start_member_cnt" : 6,
+   "room_current_member_cnt":4,
+   "leader_idx":3, 
+   "waiting_room_member_list":
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1}]
+}
+```
+## 6. 방 접속(랜덤)
+Method | Path | Description
+---- | ---- | ----
+POST | /room-entrance-random | 랜덤으로 방에 접속 할 때
+
+1. request parameter
+
+2. request body
+
+Name | Type | Description
+---- | ---- | ----
+room_mode | string | 들어가고자 하는 방의 조건(난이도) 
+room_start_member_cnt | string | 들어가고자 하는 방의 조건(방 시작 인원)
+
+3. response
+
+status code : 201
+
+Name | Type | Description
+---- | ---- | ----
+room_idx | number | 대기실 인덱스
+room_start_member_cnt | number | 게임 시작 인원(정원)
+room_current_member_cnt | number | 게임 현재 인원
+leader_idx | number | 방장 인덱스
+waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
+waiting_room_member_list[].user_idx | number | 회원의 인덱스
+waiting_room_member_list[].user_name | string | 회원의 이름
+waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
+
+
+status code : 202
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방에 입장하지 못하는 이유(조건에 부합하는, 들어갈 수 있는 대기실 없음)
+
+4. request 예제
+```javascript
+{
+    "room_mode": "easy",
+    "room-start-member-cnt": 6
 }
 ```
 
-## 6. 방 접속(랜덤)
-
+5. response 예제
+```javascript
+{
+   "room_idx" : 2,
+   "room_start_member_cnt" : 6,
+   "room_current_member_cnt":4,
+   "leader_idx":3, 
+   "waiting_room_member_list":
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1}]
+}
+```
 
 ## 7. 색 변경
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PATCH | /user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
 
 1. request parameter
-
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+user_color | number | 사용자가 선택한 색
 
 3. response
 
-status code : 200
+status code : 204
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+
+status code : 202
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "user_color": 3
 }
 ```
 
 5. response 예제
 ```javascript
-{
-    "result": "success"
-}
+{}
 ```
 
 ## 8. 준비 상태 변경
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PATCH | /user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+user_ready| number | 레디 여부(레디=1)
 
 3. response
 
-status code : 200
+status code : 204
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "user_ready": 1
 }
 ```
 
 5. response 예제
 ```javascript
-{
-    "result": "success"
-}
+{}
 ```
 
-## 9. 정상 종료
+## 9. 대기실에서 나가기 (정상 종료)
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+DELETE | /waiting-room-exit | 대기실에서 대기실 리스트로 돌아가는 경우
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
 
 3. response
 
@@ -324,40 +403,47 @@ status code : 200
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+total_room_cnt | number | 전체 대기실 개수
+room_list[] | list | 해당 페이지에 표시할 대기실 리스트
+room_list[].room_idx | number | 게임 대기실 번호
+room_list[].room_name | string | 게임 대기실 제목
+room_list[].room_mode | string | 게임 대기실 난이도
+room_list[].room_start_member_cnt | number | 게임 시작 인원(정원)
+room_list[].room_current_member_cnt | number | 현재 대기실 인원
+room_list[].game_status | string | 대기실 상태(게임중/대기중)
+
 
 4. request 예제
 ```javascript
-{
-    "name": "test"
-}
+{}
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+    "total_room_cnt": 25,
+    "room_list":
+        [{"room_idx":1, "room_name":"어서와", "room_mode":"easy", "room_start_member_cnt":5, "room_current_member_cnt":4, "game_status":"waiting"}, 
+         {"room_idx":2, "room_name":"초보환영", "room_mode":"hard", "room_start_member_cnt":4, "room_current_member_cnt":2, "game_status":"playing"}]
 }
 ```
 
 ## 10. 대기실 정보 조회
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+GET | /room-info/{room-idx} | 대기실에서 대기실 정보 조회하고자 할 때
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
+room-idx | path | number | false | 대기실 인덱스
+
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
 
 3. response
 
@@ -365,61 +451,77 @@ status code : 200
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+room_idx | number | 대기실 인덱스
+room_name | string | 대기실 제목
+room_code | string | 대기실 코드
+room_private | string | 대기실 비밀방/공개방
+room_mode | string | 대기실 난이도 (easy/hard)
+room_start_member_cnt | number | 대기실 시작 인원 (정원)
 
 4. request 예제
 ```javascript
-{
-    "name": "test"
-}
+{}
 ```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+    "room_idx": 2,
+    "room_name": "어서오세요", 
+    "room_code": "SCSK19",
+    "room_private": "private",
+    "room_mode": "easy", 
+    "room_start_member_cnt": 5 
 }
 ```
 
 ## 11. 대기실 정보 수정
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PUT | /room-info | 대기실 정보 수정
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+room_idx | number | 대기실 인덱스
+room_name | string | 대기실 제목
+room_mode | string | 대기실 난이도 (easy/hard)
+room_start_member_cnt | number | 대기실 시작 인원 (정원)
 
 3. response
 
-status code : 200
+status code : 204
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+
+status code : 403
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한이 없음-방장이 아님)
+
+
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "room_idx": 2,
+    "room_name": "어서오세요", 
+    "room_mode": "easy", 
+    "room_start_member_cnt": 5,
 }
 ```
 
 5. response 예제
 ```javascript
-{
-    "result": "success"
-}
+{}
 ```
 
 ## 12. 게임 시작
