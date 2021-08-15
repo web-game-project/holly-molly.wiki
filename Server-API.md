@@ -98,6 +98,7 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 
 4. request 예제
 ```javascript
+{}
 ```
 
 5. response 예제
@@ -687,6 +688,9 @@ result | string | 성공 여부
 ```
 
 5. response 예제
+```javascript
+{}
+```
 
 <br>
 
@@ -728,7 +732,9 @@ Name | Type | Description
 ```
 
 5. response 예제
-
+```javascript
+{}
+```
 
 <br>
 
@@ -852,6 +858,9 @@ three_game_set_citizen_score | number | 세 번째 set 의 시민 점수
 total_game_set_citizen_score | number | 모든 set의 시민 점수
 
 4. request 예제
+```javascript
+{}
+```
 
 5. response 예제
 ```javascript
@@ -950,6 +959,11 @@ Name | Type | Description
 
 
 4. request 예제
+```javascript
+{}
+```
 
 5. response 예제
-
+```javascript
+{}
+```
