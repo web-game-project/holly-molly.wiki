@@ -9,3 +9,4 @@ Name | Description
 
 Name | Type | Description
 ---- | ---- | ----
+속성명 | 타입 | 설명
