@@ -33,6 +33,9 @@ POST | /login | 닉네임 적고 시작하기 누를 때, 아이디 생성하고
 
 1. request parameter
 
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+
 2. request body
 
 Name| Type | Description
@@ -43,6 +46,9 @@ name | string | 사용자가 입력한 이름
 
 status code : 200
 
+Name | Type | Description
+---- | ---- | ----
+
 4. request 예제
 ```javascript
 {
@@ -51,6 +57,9 @@ status code : 200
 ```
 
 5. response 예제
+```javascript
+{}
+```
 
 <br>
 
@@ -69,6 +78,8 @@ room-start-member-cnt | query | number | false | 들어가고자 하는 방의 �
 
 2. request body
 
+Name | Type | Description
+---- | ---- | ----
 
 3. response
 
@@ -99,6 +110,9 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 }
 ```
 
+<br>
+
+
 ## 3. 방 생성
 Method | Path | Description
 ---- | ---- | ----
@@ -106,6 +120,8 @@ POST | /room-creation | 게임 대기실 생성
 
 1. request parameter
 
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -141,6 +157,8 @@ room_idx | number | 생성된 방의 인덱스
 }
 ```
 
+<br>
+
 ## 4. 방 접속(클릭)
 Method | Path | Description
 ---- | ---- | ----
@@ -148,6 +166,8 @@ POST | /room-entrance-idx | 대기실 리스트에서 특정 대기실을 클릭
 
 1. request parameter
 
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -197,12 +217,18 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
 }
 ```
 
+<br>
+
+
 ## 5. 방 접속(코드)
 Method | Path | Description
 ---- | ---- | ----
 POST | /room-entrance-code | 특정 대기실의 코드를 통해 대기실에 접속 하였을 때
 
 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -251,12 +277,19 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
     {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1}]
 }
 ```
+
+<br>
+
+
 ## 6. 방 접속(랜덤)
 Method | Path | Description
 ---- | ---- | ----
 POST | /room-entrance-random | 랜덤으로 방에 접속 할 때
 
 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -308,12 +341,18 @@ message | string | 방에 입장하지 못하는 이유(조건에 부합하는, 
 }
 ```
 
+<br>
+
+
 ## 7. 색 변경
 Method | Path | Description
 ---- | ---- | ----
 PATCH | /user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
 
 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -345,6 +384,9 @@ message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
 ```javascript
 {}
 ```
+
+<br>
+
 
 ## 8. 준비 상태 변경
 Method | Path | Description
@@ -381,6 +423,9 @@ Name | Type | Description
 ```javascript
 {}
 ```
+
+<br>
+
 
 ## 9. 대기실에서 나가기 (정상 종료)
 Method | Path | Description
@@ -428,6 +473,9 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 }
 ```
 
+<br>
+
+
 ## 10. 대기실 정보 조회
 Method | Path | Description
 ---- | ---- | ----
@@ -474,6 +522,9 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
     "room_start_member_cnt": 5 
 }
 ```
+
+<br>
+
 
 ## 11. 대기실 정보 수정
 Method | Path | Description
@@ -524,12 +575,18 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 {}
 ```
 
+<br>
+
+
 ## 12. 게임 시작
 Method | Path | Description
 ---- | ---- | ----
 POST | /game-start | 대기실에서 게임을 시작하면 게임 정보 추가
 
 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -591,12 +648,18 @@ message | string | 예외에 대한 메시지
 }
 ```
 
+<br>
+
+
 ## 13. 투표
 Method | Path | Description
 ---- | ---- | ----
 POST | /voting | 투표 결과 저장
 
 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
 
 2. request body
 
@@ -625,12 +688,19 @@ result | string | 성공 여부
 
 5. response 예제
 
+<br>
+
+
 ## 14. 마피아 제시어 입력
 Method | Path | Description
 ---- | ---- | ----
 POST | /mafia-keyword | 마피아가 입력한 답안을 저장
 
 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+
 
 2. request body
 
@@ -644,6 +714,10 @@ game_set_mafia_answer | string | 마피아가 입력한 답안
 
 status code : 200
 
+Name | Type | Description
+---- | ---- | ----
+
+
 4. request 예제
 ```javascript
 {
@@ -654,6 +728,9 @@ status code : 200
 ```
 
 5. response 예제
+
+
+<br>
 
 
 ## 15. 투표 결과
@@ -697,12 +774,19 @@ result | string | 성공 여부
 }
 ```
 
+<br>
+
+
 ## 16. 중간 결과
 Method | Path | Description
 ---- | ---- | ----
 POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
 
 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+
 
 2. request body
 
@@ -732,6 +816,9 @@ result | string | 성공 여부
 }
 ```
 
+<br>
+
+
 ## 17. 최종 결과
 Method | Path | Description
 ---- | ---- | ----
@@ -744,6 +831,10 @@ Name | In | Type | Required | Description
 game-idx | path | number | true | 게임의 인덱스
 
 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+
 
 3. response
 
@@ -776,12 +867,19 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
 }
 ```
 
+<br>
+
+
 ## 18. 세트 시작
 Method | Path | Description
 ---- | ---- | ----
 POST | /next-game-set | 다음 set 시작할 때 set 생성하고, set에 대한 정보 반환
 
 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+
 
 2. request body
 
@@ -823,6 +921,9 @@ user_list[ ].user_color | number | 사용자의 color 번호
 }
 ```
 
+<br>
+
+
 ## 19. 비정상 종료
 Method | Path | Description
 ---- | ---- | ----
@@ -836,9 +937,17 @@ user-idx | path | number | true| 종료하는 사용자의 인덱스
 
 2. request body
 
+Name | Type | Description
+---- | ---- | ----
+
+
 3. response
 
 status code : 200
+
+Name | Type | Description
+---- | ---- | ----
+
 
 4. request 예제
 
