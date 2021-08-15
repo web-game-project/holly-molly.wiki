@@ -936,13 +936,9 @@ user_list[ ].user_color | number | 사용자의 color 번호
 ## 19. 비정상 종료
 Method | Path | Description
 ---- | ---- | ----
-DELETE| /abnormal-termination/{user-idx} | 대기실, 게임 중일 때 브라우저 종료하면 사용자는 게임, 대기실 정보에서 삭제
+DELETE| /abnormal-termination | 대기실, 게임 중일 때 브라우저 종료하면 사용자는 게임, 대기실 정보에서 삭제
 
 1. request parameter
-
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-user-idx | path | number | true| 종료하는 사용자의 인덱스
 
 2. request body
 
