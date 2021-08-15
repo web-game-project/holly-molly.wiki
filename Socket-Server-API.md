@@ -1,8 +1,11 @@
 ## Sammary
-Event Name | description  
+Event Name | Function 
 ---- | ----
+이벤트명 | 기능명(#기능명)
 
 ## 기능명
-Name | Descriptionn 
+Name | Description  
 1. data
+
 Name | Type | Description
+---- | ---- | ----
