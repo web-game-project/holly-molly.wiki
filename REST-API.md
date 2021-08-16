@@ -192,7 +192,7 @@ waiting_room_member_list[].user_name | string | 회원의 이름
 waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
 
 
-status code : 202
+status code : 400
 
 Name | Type | Description
 ---- | ---- | ----
@@ -253,7 +253,7 @@ waiting_room_member_list[].user_name | string | 회원의 이름
 waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
 
 
-status code : 202
+status code : 400
 
 Name | Type | Description
 ---- | ---- | ----
@@ -315,7 +315,7 @@ waiting_room_member_list[].user_name | string | 회원의 이름
 waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
 
 
-status code : 202
+status code : 400
 
 Name | Type | Description
 ---- | ---- | ----
@@ -363,12 +363,12 @@ user_color | number | 사용자가 선택한 색
 
 3. response
 
-status code : 204
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
 
-status code : 202
+status code : 400
 
 Name | Type | Description
 ---- | ---- | ----
@@ -407,7 +407,7 @@ user_ready| number | 레디 여부(레디=1)
 
 3. response
 
-status code : 204
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
@@ -548,7 +548,7 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
 
 3. response
 
-status code : 204
+status code : 201
 
 Name | Type | Description
 ---- | ---- | ----
