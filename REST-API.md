@@ -18,9 +18,9 @@
 12| POST | /game-start | [게임 시작](#12-게임-시작)|
 13| POST | /voting | [투표](#13-투표)|
 14| POST | /mafia-keyword | [마피아 제시어 입력](#14-마피아-제시어-입력)|
-15| POST | /set-result | [투표 결과](#15-투표-결과)|
-16| POST | /set-two-result | [중간 결과](#16-중간-결과)|
-17| GET | /game-result/{game-idx} | [최종 결과](#17-최종-결과)|
+15| POST | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | [투표 결과](#15-투표-결과)|
+16| POST | /game-interim-result | [중간 결과](#16-중간-결과)|
+17| GET | /game-final-result/{game-idx} | [최종 결과](#17-최종-결과)|
 18| POST | /next-game-set | [세트 시작](#18-세트-시작)|
 19| DELETE | /abnormal-termination/{user-idx} | [비정상 종료](#19-비정상-종료)|
 
@@ -742,63 +742,87 @@ Name | Type | Description
 ## 15. 투표 결과
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+GET | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | 세트의 투표 결과 반환
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-mode | query | string | false | 모드 (easy / hard)
-room-start-member-cnt | query | number | false | 인원
+game_set_idx | path | number | true | 게임 인덱스
+game_set_no | path | number | true | 세트 순서
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
+
 
 3. response
 
 status code : 200
 
+- 사용자가 마피아일 때
+
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+vote_list[ ] | list | 득표수 리스트
+vote_list[ ].user_idx | number | 사용자 인덱스
+vote_list[ ].user_name | string | 사용자 이름
+vote_list[ ].game_vote_cnt | number | 득표수
+<br>
+
+- 사용자가 시민일 때
+
+Name | Type | Description
+---- | ---- | ----
+vote_rank[ ] | list | 득표수 순위 리스트
+vote_rank[ ].user_idx | number | 사용자 인덱스
+vote_rank[ ].user_name | string | 사용자 이름
+vote_rank[ ].game_rank_no | number | 득표 순위
 
 4. request 예제
 ```javascript
 {
-    "name": "test"
+    "game_set_idx" : 1, 
+    "game_set_no": 1, 
+    "user_idx":1
 }
 ```
 
 5. response 예제
+- 사용자가 마피아일 때
 ```javascript
 {
-    "result": "success"
+    "vote_list": [{"user_idx": 1, "user_name": "홍길동", "game_vote_cnt": 2}, {}, ...]
 }
 ```
+<br>
 
+- 사용자가 시민일 때
+
+```javascript
+{
+    "vote_rank": [{"user_idx": 1, "user_name": "홍길동", "game_rank_no": 2}, {}, ...]
+}
+```
 <br>
 
 
 ## 16. 중간 결과
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-list | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+GET | /game-interim-result/{game_set_no} | 게임 중간 결과 반환
 
 1. request parameter 
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-
+game_set_idx | path | number | true | 게임 세트 인덱스
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-name | string | 사용자가 입력한 이름
 
 3. response
 
@@ -806,19 +830,17 @@ status code : 200
 
 Name | Type | Description
 ---- | ---- | ----
-result | string | 성공 여부
+game_set_mafia_score | number | 마피아 점수
+game_set_citizen_score | number | 시민 점수
+
 
 4. request 예제
-```javascript
-{
-    "name": "test"
-}
-```
 
 5. response 예제
 ```javascript
 {
-    "result": "success"
+    "game_set_mafia_score": 1,
+    "game_set_citizen_score": 2
 }
 ```
 
@@ -828,19 +850,18 @@ result | string | 성공 여부
 ## 17. 최종 결과
 Method | Path | Description
 ---- | ---- | ----
-POST | /game-final-result/{game-idx} | 모든 게임이 끝나고 최종 결과를 반환
+GET | /game-final-result/{game-idx} | 모든 게임이 끝나고 최종 결과를 반환
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-game-idx | path | number | true | 게임의 인덱스
+game-idx | path | number | true | 게임 인덱스
 
 2. request body
 
 Name | Type | Description
 ---- | ---- | ----
-
 
 3. response
 
@@ -858,9 +879,6 @@ three_game_set_citizen_score | number | 세 번째 set 의 시민 점수
 total_game_set_citizen_score | number | 모든 set의 시민 점수
 
 4. request 예제
-```javascript
-{}
-```
 
 5. response 예제
 ```javascript
