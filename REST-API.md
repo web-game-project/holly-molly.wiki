@@ -72,9 +72,9 @@ GET | /room-list | 필터링을 통해 대기실(방) 리스트 조회
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-start-row | query | number | false | 페이지 번호
-room-mode | query | string | false | 들어가고자 하는 방의 조건(난이도)(easy / hard)
-room-start-member-cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
+room_start_row | query | number | false | 페이지 번호
+room_mode | query | string | false | 들어가고자 하는 방의 조건(난이도)(easy / hard)
+room_start-member_cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
 
 2. request body
 
@@ -130,7 +130,7 @@ Name | Type | Description
 ---- | ---- | ----
 room_name | string | 게임 대기실 이름
 room_mode | string | 게임 대기실 난이도
-room_private | string | 게임 대기실 비밀방/공개방
+room_private | boolean | 게임 대기실 비밀방/공개방
 room_start_member_cnt | number | 게임 시작 인원(정원)
 
 3. response
@@ -146,7 +146,7 @@ room_idx | number | 생성된 방의 인덱스
 {
     "room_name": "초보자 환영",
     "room_mode": "easy",
-    "room_private": "public",
+    "room_private": false,
     "room_start_member_cnt": 5
 }
 ```
@@ -835,6 +835,9 @@ game_set_citizen_score | number | 시민 점수
 
 
 4. request 예제
+```javascript
+{}
+```
 
 5. response 예제
 ```javascript
@@ -879,8 +882,6 @@ three_game_set_citizen_score | number | 세 번째 set 의 시민 점수
 total_game_set_citizen_score | number | 모든 set의 시민 점수
 
 4. request 예제
-
-5. response 예제
 ```javascript
 {
     ""one_game_set_mafia_score": 1, 
@@ -892,6 +893,11 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
     "three_game_set_citizen_score": 0, 
     "total_game_set_citizen_score": 3 
 }
+```
+
+5. response 예제
+```javascript
+{}
 ```
 
 <br>
