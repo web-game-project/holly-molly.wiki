@@ -7,6 +7,11 @@ room-create | [방 생성](#방-생성)
 room-delete | [방 삭제](#방-삭제)
 room-edit | [방 수정](#방-수정)
 room-member-count | [방 멤버 가져오기](#방-멤버-가져오기) <= 임시
+room-entry | [방 입장](#방-입장)
+room-exit | [방 퇴장](#방-퇴장)
+room-member-ready | [레디 상태 변경](#레디-상태-변경)
+room-member-color | [색 변경](#색-변경)
+room-host | [방장 변경](#방장-변경)
 chatting | [채팅](#채팅)
 <br>
 
@@ -69,6 +74,81 @@ Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 방의 인덱스
 room_member_count | number | 방의 인원
+
+<br>
+
+## 방 입장
+Event Name | Description 
+---- | ----
+chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+ 
+1. data
+
+Name | Type | Description
+---- | ---- | ----
+room_id | number | 전송할 room 번호 (네임스페이스) 
+name | string | 발신자 이름
+msg | string | 전송할 메시지
+
+<br>
+
+## 방 퇴장
+Event Name | Description 
+---- | ----
+chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+ 
+1. data
+
+Name | Type | Description
+---- | ---- | ----
+room_id | number | 전송할 room 번호 (네임스페이스) 
+name | string | 발신자 이름
+msg | string | 전송할 메시지
+
+<br>
+
+## 레디 상태 변경
+Event Name | Description 
+---- | ----
+chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+ 
+1. data
+
+Name | Type | Description
+---- | ---- | ----
+room_id | number | 전송할 room 번호 (네임스페이스) 
+name | string | 발신자 이름
+msg | string | 전송할 메시지
+
+<br>
+
+## 색 변경
+Event Name | Description 
+---- | ----
+chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+ 
+1. data
+
+Name | Type | Description
+---- | ---- | ----
+room_id | number | 전송할 room 번호 (네임스페이스) 
+name | string | 발신자 이름
+msg | string | 전송할 메시지
+
+<br>
+
+## 방장 변경
+Event Name | Description 
+---- | ----
+chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+ 
+1. data
+
+Name | Type | Description
+---- | ---- | ----
+room_id | number | 전송할 room 번호 (네임스페이스) 
+name | string | 발신자 이름
+msg | string | 전송할 메시지
 
 <br>
 
