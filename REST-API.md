@@ -2,27 +2,27 @@
 ### FILE server URL : http://localhost/files (임시)
 
 ## Sammary
-번호 | 메소드 | 경로 | 기능|  
+메소드 | 경로 | 기능|  
 ---- |---- | ---- | ----
-1| POST | /login | [아이디 생성 및 접속](#1-아이디-생성-및-접속) |
-2| GET | /room-list | [방 리스트 조회](#2-방-리스트-조회) |
-3| POST | /room-creation | [방 생성](#3-방-생성) |
-4| POST | /room-entrance-idx | [방 접속(클릭)](#4클릭으로-방-접속)|
-5| POST | /room-entrance-code | [방 접속(코드)](#5코드로-방-접속)|
-6| POST | /room-entrance-random | [방 접속(랜덤)](#6랜덤-방-접속)|
-7| PATCH | /user-color | [색 변경](#7-색-변경)|
-8| PATCH | /user-ready | [준비 상태 변경](#8-준비-상태-변경)|
-9| DELETE | waiting-room-exit | [정상 종료](#9-정상-종료)|
-10| GET | /room-info/{room-idx} | [대기실 정보 조회](#10-대기실-정보-조회)|
-11| PUT | /room-info | [대기실 정보 수정](#11-대기실-정보-수정)|
-12| POST | /game-start | [게임 시작](#12-게임-시작)|
-13| POST | /voting | [투표](#13-투표)|
-14| POST | /mafia-keyword | [마피아 제시어 입력](#14-마피아-제시어-입력)|
-15| POST | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | [투표 결과](#15-투표-결과)|
-16| POST | /game-interim-result | [중간 결과](#16-중간-결과)|
-17| GET | /game-final-result/{game-idx} | [최종 결과](#17-최종-결과)|
-18| POST | /next-game-set | [세트 시작](#18-세트-시작)|
-19| DELETE | /abnormal-termination/{user-idx} | [비정상 종료](#19-비정상-종료)|
+POST | /login | [아이디 생성 및 접속](#1-아이디-생성-및-접속) |
+GET | /room-list | [방 리스트 조회](#2-방-리스트-조회) |
+POST | /room-creation | [방 생성](#3-방-생성) |
+POST | /room-entrance-idx | [방 접속(클릭)](#4클릭으로-방-접속)|
+POST | /room-entrance-code | [방 접속(코드)](#5코드로-방-접속)|
+POST | /room-entrance-random | [방 접속(랜덤)](#6랜덤-방-접속)|
+PATCH | /user-color | [색 변경](#7-색-변경)|
+PATCH | /user-ready | [준비 상태 변경](#8-준비-상태-변경)|
+DELETE | waiting-room-exit | [정상 종료](#9-정상-종료)|
+GET | /room-info/{room-idx} | [대기실 정보 조회](#10-대기실-정보-조회)|
+PUT | /room-info | [대기실 정보 수정](#11-대기실-정보-수정)|
+POST | /game-start | [게임 시작](#12-게임-시작)|
+POST | /voting | [투표](#13-투표)|
+POST | /mafia-keyword | [마피아 제시어 입력](#14-마피아-제시어-입력)|
+POST | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | [투표 결과](#15-투표-결과)|
+POST | /game-interim-result | [중간 결과](#16-중간-결과)|
+GET | /game-final-result/{game-idx} | [최종 결과](#17-최종-결과)|
+POST | /next-game-set | [세트 시작](#18-세트-시작)|
+DELETE | /abnormal-termination/{user-idx} | [비정상 종료](#19-비정상-종료)|
 
 <br>
 
