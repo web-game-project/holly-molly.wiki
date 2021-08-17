@@ -4,29 +4,27 @@
 ## Sammary
 메소드 | 경로 | 기능|  
 ---- | ---- | ----
-POST | /login | [아이디 생성 및 접속](#1-아이디-생성-및-접속) |
-GET | /room-list | [방 리스트 조회](#2-방-리스트-조회) |
-POST | /room-creation | [방 생성](#3-방-생성) |
-POST | /room-entrance-idx | [방 접속(클릭)](#4클릭으로-방-접속)|
-POST | /room-entrance-code | [방 접속(코드)](#5코드로-방-접속)|
-POST | /room-entrance-random | [방 접속(랜덤)](#6랜덤-방-접속)|
-PATCH | /user-color | [색 변경](#7-색-변경)|
-PATCH | /user-ready | [준비 상태 변경](#8-준비-상태-변경)|
-DELETE | waiting-room-exit | [정상 종료](#9-정상-종료)|
-GET | /room-info/{room-idx} | [대기실 정보 조회](#10-대기실-정보-조회)|
-PUT | /room-info | [대기실 정보 수정](#11-대기실-정보-수정)|
-POST | /game-start | [게임 시작](#12-게임-시작)|
-POST | /voting | [투표](#13-투표)|
-POST | /mafia-keyword | [마피아 제시어 입력](#14-마피아-제시어-입력)|
-POST | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | [투표 결과](#15-투표-결과)|
-POST | /game-interim-result | [중간 결과](#16-중간-결과)|
-GET | /game-final-result/{game-idx} | [최종 결과](#17-최종-결과)|
-POST | /next-game-set | [세트 시작](#18-세트-시작)|
-DELETE | /abnormal-termination/{user-idx} | [비정상 종료](#19-비정상-종료)|
+POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
+GET | /room | [방 리스트 조회](#방-리스트-조회) |
+POST | /room| [방 생성](#방-생성) |
+POST | /room/{type} | [방 접속](#방-접속)
+PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
+PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
+DELETE | /waiting-room/exit | [정상 종료](#정상-종료)|
+GET | /waiting-room/info/{room-idx} | [대기실 정보 조회](#대기실-정보-조회)|
+PUT | /waiting-room/info | [대기실 정보 수정](#대기실-정보-수정)|
+POST | /game/start | [게임 시작](#게임-시작)|
+POST | /game/set | [세트 시작](#세트-시작)|
+POST | /game/vote | [투표](#투표)|
+POST | /game/mafia-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
+POST | /game/vote-result/{game_set_idx}/{game_set_no} | [투표 결과](#투표-결과)|
+POST | /game/interim-result | [중간 결과](#중간-결과)|
+GET | /game/final-result/{game-idx} | [최종 결과](#최종-결과)|
+DELETE | /game/exit/{user-idx} | [비정상 종료](#비정상-종료)|
 
 <br>
 
-## 1. 아이디 생성 및 접속
+## 아이디 생성 및 접속
 Method | Path| Description
 ---- | ---- | ----
 POST | /login | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
@@ -63,10 +61,10 @@ Name | Type | Description
 
 <br>
 
-## 2. 방 리스트 조회
+## 방 리스트 조회
 Method | Path | Description
 ---- | ---- | ----
-GET | /room-list | 필터링을 통해 대기실(방) 리스트 조회
+GET | /room | 필터링을 통해 대기실(방) 리스트 조회
 
 1. request parameter
 
@@ -114,10 +112,10 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 <br>
 
 
-## 3. 방 생성
+## 방 생성
 Method | Path | Description
 ---- | ---- | ----
-POST | /room-creation | 게임 대기실 생성
+POST | /room | 게임 대기실 생성
 
 1. request parameter
 
@@ -160,7 +158,7 @@ room_idx | number | 생성된 방의 인덱스
 
 <br>
 
-## 4. 클릭으로 방 접속
+## 클릭으로 방 접속
 Method | Path | Description
 ---- | ---- | ----
 POST | /room-entrance-idx | 대기실 리스트에서 특정 대기실을 클릭하여 대기실에 접속 하였을 때
@@ -345,10 +343,10 @@ message | string | 방에 입장하지 못하는 이유(조건에 부합하는, 
 <br>
 
 
-## 7. 색 변경
+## 색 변경
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
+PATCH | /game/user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
 
 1. request parameter
 
@@ -389,10 +387,10 @@ message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
 <br>
 
 
-## 8. 준비 상태 변경
+## 준비 상태 변경
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PATCH | /gaeme/user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
 
 1. request parameter
 
@@ -428,10 +426,10 @@ Name | Type | Description
 <br>
 
 
-## 9. 대기실에서 나가기 (정상 종료)
+## 정상 종료
 Method | Path | Description
 ---- | ---- | ----
-DELETE | /waiting-room-exit | 대기실에서 대기실 리스트로 돌아가는 경우
+DELETE | /waiting-room/exit | 대기실에서 대기실 리스트로 돌아가는 경우
 
 1. request parameter
 
@@ -477,10 +475,10 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 <br>
 
 
-## 10. 대기실 정보 조회
+## 대기실 정보 조회
 Method | Path | Description
 ---- | ---- | ----
-GET | /room-info/{room-idx} | 대기실에서 대기실 정보 조회하고자 할 때
+GET | /waiting-room/info/{room-idx} | 대기실에서 대기실 정보 조회하고자 할 때
 
 1. request parameter
 
@@ -527,10 +525,10 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
 <br>
 
 
-## 11. 대기실 정보 수정
+## 대기실 정보 수정
 Method | Path | Description
 ---- | ---- | ----
-PUT | /room-info | 대기실 정보 수정
+PUT | /waiting-room/info | 대기실 정보 수정
 
 1. request parameter
 
@@ -579,10 +577,10 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 <br>
 
 
-## 12. 게임 시작
+## 게임 시작
 Method | Path | Description
 ---- | ---- | ----
-POST | /game-start | 대기실에서 게임을 시작하면 게임 정보 추가
+POST | /game/start | 대기실에서 게임을 시작하면 게임 정보 추가
 
 1. request parameter 
 
@@ -651,11 +649,63 @@ message | string | 예외에 대한 메시지
 
 <br>
 
-
-## 13. 투표
+## 세트 시작
 Method | Path | Description
 ---- | ---- | ----
-POST | /voting | 투표 결과 저장
+POST | /game/set | 다음 set 시작할 때 set 생성하고, set에 대한 정보 반환
+
+1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+
+
+2. request body
+
+Name | Type | Description
+---- | ---- | ----
+game_idx | number | 게임의 인덱스
+game_set_no | number | 세트 순서 
+
+3. response
+
+status code : 200
+
+Name | Type | Description
+---- | ---- | ----
+before_game_set_img | string | 이전 세트의 그림판 사진
+before_game_set_keyword | string | 이전 세트의 키워드
+current_set_keyword | string | 현재 세트의 키워드
+user_list[ ] | list | 게임방의 멤버들의 목록
+user_list[ ].user_idx | number | 사용자의 인덱스
+user_list[ ].game_member_order | number | 사용자의 순서
+user_list[ ].user_color | number | 사용자의 color 번호
+
+4. request 예제
+```javascript
+{
+    "game_idx": 1, 
+    "game_set_no": 2
+}
+```
+
+5. response 예제
+```javascript
+{
+    "before_game_set_img": "이미지url",
+    "before_game_set_keyword": "음식",  
+    "current_set_keyword":"동화", 
+    "user_role":"mafia", 
+    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
+}
+```
+
+<br>
+
+## 투표
+Method | Path | Description
+---- | ---- | ----
+POST | /game/vote | 투표 결과 저장
 
 1. request parameter 
 
@@ -695,10 +745,10 @@ result | string | 성공 여부
 <br>
 
 
-## 14. 마피아 제시어 입력
+## 마피아 제시어 입력
 Method | Path | Description
 ---- | ---- | ----
-POST | /mafia-keyword | 마피아가 입력한 답안을 저장
+POST | /game/mafia-keyword | 마피아가 입력한 답안을 저장
 
 1. request parameter 
 
@@ -739,10 +789,10 @@ Name | Type | Description
 <br>
 
 
-## 15. 투표 결과
+## 투표 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /vote-result/game_set_idx/{game_set_idx}/game_set_no/{game_set_no} | 세트의 투표 결과 반환
+GET | /game/vote-result/{game_set_idx}/{game_set_no} | 세트의 투표 결과 반환
 
 1. request parameter
 
@@ -808,10 +858,10 @@ vote_rank[ ].game_rank_no | number | 득표 순위
 <br>
 
 
-## 16. 중간 결과
+## 중간 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game-interim-result/{game_set_no} | 게임 중간 결과 반환
+GET | /game/interim-result/{game_set_no} | 게임 중간 결과 반환
 
 1. request parameter 
 
@@ -830,8 +880,7 @@ status code : 200
 
 Name | Type | Description
 ---- | ---- | ----
-game_set_mafia_score | number | 마피아 점수
-game_set_citizen_score | number | 시민 점수
+winner | string | 어느 팀이 이겼는지 (마피아 / 시민)
 
 
 4. request 예제
@@ -842,18 +891,17 @@ game_set_citizen_score | number | 시민 점수
 5. response 예제
 ```javascript
 {
-    "game_set_mafia_score": 1,
-    "game_set_citizen_score": 2
+    "winner": "마피아"
 }
 ```
 
 <br>
 
 
-## 17. 최종 결과
+## 최종 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game-final-result/{game-idx} | 모든 게임이 끝나고 최종 결과를 반환
+GET | /game/final-result/{game-idx} | 모든 게임이 끝나고 최종 결과를 반환
 
 1. request parameter
 
@@ -902,67 +950,16 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
 
 <br>
 
+## 비정상 종료
 
-## 18. 세트 시작
 Method | Path | Description
 ---- | ---- | ----
-POST | /next-game-set | 다음 set 시작할 때 set 생성하고, set에 대한 정보 반환
+DELETE| /game/exit | 대기실, 게임 중일 때 브라우저 종료하면 사용자는 게임, 대기실 정보에서 삭제
 
 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-
-
-2. request body
-
-Name | Type | Description
----- | ---- | ----
-game_idx | number | 게임의 인덱스
-game_set_no | number | 세트 순서 
-
-3. response
-
-status code : 200
-
-Name | Type | Description
----- | ---- | ----
-before_game_set_img | string | 이전 세트의 그림판 사진
-before_game_set_keyword | string | 이전 세트의 키워드
-current_set_keyword | string | 현재 세트의 키워드
-user_list[ ] | list | 게임방의 멤버들의 목록
-user_list[ ].user_idx | number | 사용자의 인덱스
-user_list[ ].game_member_order | number | 사용자의 순서
-user_list[ ].user_color | number | 사용자의 color 번호
-
-4. request 예제
-```javascript
-{
-    "game_idx": 1, 
-    "game_set_no": 2
-}
-```
-
-5. response 예제
-```javascript
-{
-    "before_game_set_img": "이미지url",
-    "before_game_set_keyword": "음식",  
-    "current_set_keyword":"동화", 
-    "user_role":"mafia", 
-    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
-}
-```
-
-<br>
-
-
-## 19. 비정상 종료
-Method | Path | Description
----- | ---- | ----
-DELETE| /abnormal-termination | 대기실, 게임 중일 때 브라우저 종료하면 사용자는 게임, 대기실 정보에서 삭제
-
-1. request parameter
 
 2. request body
 
