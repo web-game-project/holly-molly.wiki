@@ -156,4 +156,3 @@ name | string | 발신자 이름
 msg | string | 전송할 메시지
 
 <br>
-20210818181
