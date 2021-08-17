@@ -80,75 +80,69 @@ room_member_count | number | 방의 인원
 ## 방 입장
 Event Name | Description 
 ---- | ----
-chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+room-entry | 같은 room에 있는 클라이언트에게 새로 들어온 user에 대한 정보 전송
  
-1. data
+1. data (보내주는 데이터)<-이름은 나중에 다시 설정
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
-msg | string | 전송할 메시지
+user_idx | number | 새로 들어온 user의 index 
+user_name | string | 새로 들어온 user의 name
+user_color | string | 새로 들어온 user의 color
 
 <br>
 
 ## 방 퇴장
 Event Name | Description 
 ---- | ----
-chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+room-exit | 같은 room에 있는 클라이언트에게 나간 user에 대한 정보 전송
  
 1. data
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
-msg | string | 전송할 메시지
+user_idx | number | 나간 user의 index
 
 <br>
 
 ## 레디 상태 변경
 Event Name | Description 
 ---- | ----
-chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+room-member-ready | 같은 room에 있는 클라이언트에게 바뀐 레디 정보 전송
  
 1. data
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
-msg | string | 전송할 메시지
+user_idx | number | 레디 상태가 변경된 user의 index
+user_ready | number | user의 (변경된) 레디 상태
 
 <br>
 
 ## 색 변경
 Event Name | Description 
 ---- | ----
-chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+room-member-color | 같은 room에 있는 클라이언트에게 바뀐 색 정보 전송
  
 1. data
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
-msg | string | 전송할 메시지
+user_idx | number | 레디 상태가 변경된 user의 index
+user_color | number | user의 (변경된) 색
 
 <br>
 
 ## 방장 변경
 Event Name | Description 
 ---- | ----
-chatting | 같은 room에 있는 클라이언트에게 메시지 전송
+room-host | 같은 room에 있는 클라이언트에게 바뀐 방장에 대한 정보 전송
  
 1. data
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
-msg | string | 전송할 메시지
+user_idx | number | 방장 user의 index
 
 <br>
 
