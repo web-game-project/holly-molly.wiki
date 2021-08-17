@@ -1,5 +1,3 @@
-(room_id는 number가 될지 string이 될지 좀 더 생각 필요)
-
 ## Sammary
 Event Name | Function 
 ---- | ----
