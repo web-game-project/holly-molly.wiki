@@ -19,8 +19,6 @@ Event Name | Description
 ---- | ----
 room-create | 방 생성하고 나서 방에 입장하고, 방 리스트에 추가하기 위해 모든 클라이언트에게 방 정보 전송
 
-(내가 생각한 순서 : 방 생성하고 입장 -> 방 정보 생성되고 조회한 후 그 정보를 가지고 /room/room_idx 페이지로 이동(대기실 페이지) -> 이 때 조회한 정보를 가지고 뿌려줌)
-
 1. data
 
 Name | Type | Description
