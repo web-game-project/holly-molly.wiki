@@ -297,7 +297,7 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 room_mode | string | 들어가고자 하는 방의 조건(난이도) 
-room_start_member_cnt | string | 들어가고자 하는 방의 조건(방 시작 인원)
+room_start_member_cnt | number | 들어가고자 하는 방의 조건(방 시작 인원)
 
 3. response
 
