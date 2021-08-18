@@ -45,7 +45,7 @@ name | string | 사용자가 입력한 이름
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 201 ```
 
 Name | Type | Description
 ---- | ---- | ----
