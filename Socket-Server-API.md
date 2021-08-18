@@ -262,8 +262,8 @@ chatting | 같은 대기실에 있는 클라이언트들에게 클라이언트�
 
 Name | Type | Description
 ---- | ---- | ----
-room_id | number | 전송할 room 번호 (네임스페이스) 
-name | string | 발신자 이름
+user_idx | number | 발신자 index
+user_name | string | 발신자 이름
 msg | string | 전송할 메시지
 
 ### 3. data 예제
