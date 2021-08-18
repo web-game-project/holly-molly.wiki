@@ -49,6 +49,7 @@ name | string | 사용자가 입력한 이름
 
 Name | Type | Description
 ---- | ---- | ----
+token | string | jwt 토큰(암호화된 user_idx와 user_name)
 <br>
 
 ### 4. request 예제
@@ -61,7 +62,9 @@ Name | Type | Description
 
 ### 5. response 예제
 ```javascript
-{}
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
+}
 ```
 
 <br>
