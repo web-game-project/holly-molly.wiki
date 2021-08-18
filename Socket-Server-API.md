@@ -5,7 +5,7 @@ room-create | [방 생성](#방-생성)
 room-delete | [방 삭제](#방-삭제)
 room-edit | [방-정보-수정](#방-정보-수정)
 room-member-count | [방 멤버 변동](#방-멤버-변동)
-room-game-start | 방 상태 변동(시작/대기 상태)(#방-상태-변동(시작/대기))
+room-game-start | 방 상태 변동(시작/대기 상태)(#방-상태-변동)
 room-entry | [방 입장](#방-입장)
 room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
@@ -112,7 +112,7 @@ room_member_count | number | 방의 인원
 ```
 <br>
 
-## 방 상태 변동(시작/대기 상태)
+## 방 상태 변동
 Event Name | Description 
 ---- | ----
 room-game-start | 모든 클라이언트들에게 수정된 대기실 상태 전송
