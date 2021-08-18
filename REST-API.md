@@ -228,6 +228,7 @@ waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 
 waiting_room_member_list[].user_idx | number | 회원의 인덱스
 waiting_room_member_list[].user_name | string | 회원의 이름
 waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
+user_list[ ].user_ready | boolean | 사용자의 ready 상태
 
 
 ``` ❌ status code : 400 ```
@@ -272,8 +273,8 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
    "room_current_member_cnt":4,
    "leader_idx":3, 
    "waiting_room_member_list":
-   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2},
-    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1}]
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2, "user_ready": false},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1, "user_ready": true}]
 }
 ```
 
@@ -555,7 +556,6 @@ user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | number | 사용자의 color 번호
-user_list[ ].user_ready | boolean | 사용자의 ready 상태
 
 - fail
 
@@ -593,7 +593,7 @@ message | string | 예외에 대한 메시지
     "game_set_idx": 1,
     "keyword": "동화",
     "user_role": "maifa",
-    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0, "user_ready": false}, {}, {}]
+    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
 }
 ```
 
