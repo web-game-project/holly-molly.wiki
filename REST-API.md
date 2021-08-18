@@ -341,7 +341,7 @@ Name | In | Type | Required | Description
 
 Name | Type | Description
 ---- | ---- | ----
-user_ready| number | 레디 여부(레디=1)
+user_ready| boolean | 레디 여부
 <br>
 
 ### 3. response
@@ -356,7 +356,7 @@ Name | Type | Description
 ### 4. request 예제
 ```javascript
 {
-    "user_ready": 1
+    "user_ready": true
 }
 ```
 <br>
@@ -389,18 +389,12 @@ Name | Type | Description
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 204 ```
 
 Name | Type | Description
 ---- | ---- | ----
-total_room_cnt | number | 전체 대기실 개수
-room_list[] | list | 해당 페이지에 표시할 대기실 리스트
-room_list[].room_idx | number | 게임 대기실 번호
-room_list[].room_name | string | 게임 대기실 제목
-room_list[].room_mode | string | 게임 대기실 난이도
-room_list[].room_start_member_cnt | number | 게임 시작 인원(정원)
-room_list[].room_current_member_cnt | number | 현재 대기실 인원
-room_list[].game_status | string | 대기실 상태(게임중/대기중)
+
+
 <br>
 
 ### 4. request 예제
@@ -411,12 +405,6 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 
 ### 5. response 예제
 ```javascript
-{
-    "total_room_cnt": 25,
-    "room_list":
-        [{"room_idx":1, "room_name":"어서와", "room_mode":"easy", "room_start_member_cnt":5, "room_current_member_cnt":4, "game_status":"waiting"}, 
-         {"room_idx":2, "room_name":"초보환영", "room_mode":"hard", "room_start_member_cnt":4, "room_current_member_cnt":2, "game_status":"playing"}]
-}
 ```
 
 <br>
@@ -450,7 +438,7 @@ Name | Type | Description
 room_idx | number | 대기실 인덱스
 room_name | string | 대기실 제목
 room_code | string | 대기실 코드
-room_private | string | 대기실 비밀방/공개방
+room_private | boolean | 대기실 비밀방/공개방
 room_mode | string | 대기실 난이도 (easy/hard)
 room_start_member_cnt | number | 대기실 시작 인원 (정원)
 <br>
@@ -467,7 +455,7 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
     "room_idx": 2,
     "room_name": "어서오세요", 
     "room_code": "SCSK19",
-    "room_private": "private",
+    "room_private": false,
     "room_mode": "easy", 
     "room_start_member_cnt": 5 
 }
