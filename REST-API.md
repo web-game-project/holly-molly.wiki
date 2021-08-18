@@ -555,6 +555,7 @@ user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | number | 사용자의 color 번호
+user_list[ ].user_ready | boolean | 사용자의 ready 상태
 
 - fail
 
@@ -592,7 +593,7 @@ message | string | 예외에 대한 메시지
     "game_set_idx": 1,
     "keyword": "동화",
     "user_role": "maifa",
-    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
+    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0, "user_ready": false}, {}, {}]
 }
 ```
 
