@@ -32,11 +32,18 @@ room_idx | number | 생성될 때 부여되는 방 인덱스
 room_name| string | 방 제목
 room_mode | string | 방의 게임 난이도
 room_start_member_cnt | number | 게임 시작 인원 (정원)
-
+room_current_member_cnt | number | 게임 현재 인원
+game_status | string | 대기실 상태(게임중/대기중)
 
 ### 3. data 예제
 ```javascript
 {
+    "room_name": "초보자 환영",
+    "room_mode": "easy",
+    "room_private": false,
+    "room_start_member_cnt": 5,
+    "room_current_member_cnt": 1,
+    "game_status": "waiting"
 }
 ```
 <br>
@@ -60,6 +67,7 @@ room_idx | number | 삭제하는 방 인덱스
 ### 3. data 예제
 ```javascript
 {
+    "room_idx": 1
 }
 ```
 <br>
@@ -85,6 +93,10 @@ room_start_member_cnt | number | 수정한 방의 게임 시작 인원 (정원)
 ### 3. data 예제
 ```javascript
 {
+    "room_name": "초보자 환영",
+    "room_mode": "easy",
+    "room_private": false,
+    "room_start_member_cnt": 5
 }
 ```
 <br>
@@ -108,6 +120,8 @@ room_member_count | number | 방의 인원
 ### 3. data 예제
 ```javascript
 {
+    "room_idx" : 1,
+    "room_member_count" : 1,
 }
 ```
 <br>
@@ -131,6 +145,8 @@ game_status | string | 대기실 상태(게임중/대기중)
 ### 3. data 예제
 ```javascript
 {
+    "room_idx" : 1,
+    "game_status" : "waiting"
 }
 ```
 <br>
@@ -151,10 +167,15 @@ Name | Type | Description
 user_idx | number | 새로 들어온 user의 index 
 user_name | string | 새로 들어온 user의 name
 user_color | string | 새로 들어온 user의 color
+user_ready | boolean | 새로 들어온 user의 ready 상태
 
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10,
+    "user_name " : "hailie",
+    "user_color" : 1,
+    "user_ready" : false
 }
 ```
 <br>
@@ -177,6 +198,7 @@ user_idx | number | 나간 user의 index
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10
 }
 ```
 <br>
@@ -195,11 +217,13 @@ room-member-ready | 같은 대기실에 있는 클라이언트들에게 user의 
 Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 레디 상태가 변경된 user의 index
-user_ready | number | user의 (변경된) 레디 상태
+user_ready | boolean | user의 (변경된) 레디 상태
 
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10,
+    "user_ready" : false
 }
 ```
 <br>
@@ -223,6 +247,8 @@ user_color | number | user의 (변경된) 색
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10,
+    "user_color" : 0
 }
 ```
 <br>
@@ -233,7 +259,8 @@ Event Name | Description
 room-host | 같은 대기실에 있는 클라이언트들에게 바뀐 방장에 대한 정보 전송
  
 ### 1. detail
-(방장이 대기실에서 퇴장하여 방장이 변경되었을 때) 변경된 방장의 정보를 대기실에 표시하고, 방장의 ready/start 버튼을 변경하기 위해 <br>
+(방장이 대기실에서 퇴장하여 방장이 변경되었을 때) <br> 
+변경된 방장의 정보를 대기실에 표시하고, 방장의 ready/start 버튼을 변경하기 위해 <br>
 서버에서 방장이 변경된 대기실에 있는 클라이언트들에게 새로 방장이 된 user의 idx를 전송한다.
 
 ### 2. data
@@ -245,6 +272,7 @@ user_idx | number | 방장 user의 index
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10
 }
 ```
 <br>
@@ -269,6 +297,9 @@ msg | string | 전송할 메시지
 ### 3. data 예제
 ```javascript
 {
+    "user_idx" : 10,
+    "user_name" : "hailie",
+    "msg" : "누가 봐도 j가 사람이다!!!"
 }
 ```
 <br>
