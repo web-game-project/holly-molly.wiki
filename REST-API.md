@@ -1,7 +1,7 @@
 ### API server URL : http://localhost:3000 (임시)
 ### FILE server URL : http://localhost/files (임시)
 
-## Sammary
+## Summary
 메소드 | 경로 | 기능|  
 ---- | ---- | ----
 POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
