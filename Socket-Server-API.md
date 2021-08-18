@@ -3,8 +3,9 @@ Event Name | Function
 ---- | ----
 room-create | [방 생성](#방-생성)
 room-delete | [방 삭제](#방-삭제)
-room-edit | [방 수정](#방-수정)
+room-edit | [방-정보-수정](#방-정보-수정)
 room-member-count | [방 멤버 변동](#방-멤버-변동)
+room-game-start | 방 상태 변동(시작/대기 상태)(#방-상태-변동(시작/대기))
 room-entry | [방 입장](#방-입장)
 room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
@@ -31,6 +32,7 @@ room_idx | number | 생성될 때 부여되는 방 인덱스
 room_name| string | 방 제목
 room_mode | string | 방의 게임 난이도
 room_start_member_cnt | number | 게임 시작 인원 (정원)
+
 
 ### 3. data 예제
 ```javascript
@@ -62,7 +64,7 @@ room_idx | number | 삭제하는 방 인덱스
 ```
 <br>
 
-## 방 수정
+## 방 정보 수정
 Event Name | Description 
 ---- | ----
 room-edit | 모든 클라이언트들에게 수정된 대기실 정보 전송 
@@ -102,6 +104,29 @@ Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 방의 인덱스
 room_member_count | number | 방의 인원
+
+### 3. data 예제
+```javascript
+{
+}
+```
+<br>
+
+## 방 상태 변동(시작/대기 상태)
+Event Name | Description 
+---- | ----
+room-game-start | 모든 클라이언트들에게 수정된 대기실 상태 전송
+ 
+### 1. detail
+(특정 대기실이 게임 시작/게임 종료 시) 수정된 대기실의 상태를 대기실 리스트에 반영하기 위해 <br>
+서버에서 모든 클라이언트들에게 수정된 대기실의 상태를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+room_idx | number | 방의 인덱스
+game_status | string | 대기실 상태(게임중/대기중)
 
 ### 3. data 예제
 ```javascript
