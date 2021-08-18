@@ -4,7 +4,7 @@ Event Name | Function
 room-create | [방 생성](#방-생성)
 room-delete | [방 삭제](#방-삭제)
 room-edit | [방 수정](#방-수정)
-room-member-count | [방 멤버 가져오기](#방-멤버-가져오기) <= 임시
+room-member-count | [방 멤버 변동](#방-멤버-변동)
 room-entry | [방 입장](#방-입장)
 room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
@@ -17,10 +17,11 @@ chatting | [채팅](#채팅)
 
 Event Name | Description 
 ---- | ----
-room-create | 방 생성하고 나서 방에 입장하고, 방 리스트에 추가하기 위해 모든 클라이언트에게 방 정보 전송
+room-create | 새로 생성된 대기실 정보 전송
 
 ### 1. detail
-
+생성된 대기실을 대기실 리스트에 추가하기 위해  <br>
+서버에서 모든 클라이언트들에게 새로 생성된 대기실 정보를 전송한다.
 
 ### 2. data
 
@@ -42,10 +43,11 @@ room_start_member_cnt | number | 게임 시작 인원 (정원)
 
 Event Name | Description 
 ---- | ----
-room-delete | 방 삭제하고, 방 리스트에서 삭제하기 위해 모든 클라이언트에게 방 정보 전송
+room-delete | 삭제된 대기실 정보 전송
  
 ### 1. detail
-
+삭제된 대기실을 대기실 리스트에서 제거하기 위해 <br>
+서버에서 모든 클라이언트들에게 삭제된 대기실 정보를 전송한다.
 
 ### 2. data
 
@@ -63,12 +65,11 @@ room_idx | number | 삭제하는 방 인덱스
 ## 방 수정
 Event Name | Description 
 ---- | ----
-room-edit | 방 정보 수정하고, 같은 room에 있는 클라이언트에게 방 정보 전송 
-
-(방 리스트 쪽에도 보내야하므로 모든 클라이언트에게도 보내야하는데 다른 room에 있는 클라이언트에게는 보낼 필요 없으니까 더 생각 필요)
+room-edit | 수정된 대기실 정보 전송 
 
 ### 1. detail
-
+수정된 대기실 정보를 대기실 리스트에 반영하기 위해 <br> 
+서버에서 모든 클라이언트들에게 수정된 대기실 정보를 전송한다.
  
 ### 2. data
 
@@ -86,13 +87,14 @@ room_start_member_cnt | number | 수정한 방의 게임 시작 인원 (정원)
 ```
 <br>
 
-## 방 멤버 가져오기
+## 방 멤버 변동
 Event Name | Description 
 ---- | ----
-room-member-count | 방에 사용자가 입장하면, 방 리스트에서 멤버가 바뀌어야하므로 모든 클라이언트에게 인원 정보 전송
+room-member-count | 수정된 대기실 인원 수 전송
  
 ### 1. detail
-
+(특정 대기실에 사용자가 입장/퇴장 시) 수정된 대기실 인원 수를 대기실 리스트에 반영하기 위해 <br>
+서버에서 모든 클라이언트들에게 수정된 대기실 인원 수를 전송한다.
 
 ### 2. data
 
@@ -111,11 +113,13 @@ room_member_count | number | 방의 인원
 ## 방 입장
 Event Name | Description 
 ---- | ----
-room-entry | 같은 room에 있는 클라이언트에게 새로 들어온 user에 대한 정보 전송
+room-entry | 새로 들어온 user에 대한 정보 전송
 
 ### 1. detail
- 
-### 2. data (보내주는 데이터)<-이름은 나중에 다시 설정
+새로 들어온 user의 정보를 대기실에 표시하기 위해 <br>
+서버에서 새로 들어온 user와 같은 대기실에 있는 클라이언트들에게 새로 들어온 user의 정보를 전송한다.
+
+### 2. data 
 
 Name | Type | Description
 ---- | ---- | ----
@@ -133,9 +137,11 @@ user_color | string | 새로 들어온 user의 color
 ## 방 퇴장
 Event Name | Description 
 ---- | ----
-room-exit | 같은 room에 있는 클라이언트에게 나간 user에 대한 정보 전송
+room-exit | 퇴장한 user에 대한 정보 전송
  
 ### 1. detail
+대기실에서 퇴장한 user를 대기실에 표시 및 반영하기 위해 <br>
+서버에서 퇴장한 user와 같은 대기실에 있는 클라이언트들에게 퇴장한 user의 idx를 전송한다.
 
 ### 2. data
 
@@ -153,10 +159,11 @@ user_idx | number | 나간 user의 index
 ## 레디 상태 변경
 Event Name | Description 
 ---- | ----
-room-member-ready | 같은 room에 있는 클라이언트에게 바뀐 레디 정보 전송
+room-member-ready | user의 레디 상태 전송
  
 ### 1. detail
-
+(user가 ready 상태를 변경하면) 변경된 user의 ready 상태를 대기실에 표시 및 반영하기 위해 <br>
+ready 상태가 변경된 user와 같은 대기실에 있는 클라이언트들에게 ready 상태가 변경된 user의 idx와 그 user의 ready 상태를 전송한다.
 
 ### 2. data
 
@@ -200,7 +207,8 @@ Event Name | Description
 room-host | 같은 room에 있는 클라이언트에게 바뀐 방장에 대한 정보 전송
  
 ### 1. detail
-
+(방장이 대기실에서 퇴장하여 방장이 변경되었을 때) 변경된 방장의 정보를 대기실에 표시하고, 방장의 ready/start 버튼을 변경하기 위해 <br>
+방장이 변경된 대기실에 있는 클라이언트들에게 새로 방장이 된 user의 idx를 전송한다.
 
 ### 2. data
 
@@ -221,7 +229,8 @@ Event Name | Description
 chatting | 같은 room에 있는 클라이언트에게 메시지 전송
  
 ### 1. detail
-
+(같은 대기실에 있는 user가 새 메시지를 전송했을 때) user가 전송한 메시지를 채팅방에 표시하기 위해 <br>
+채팅을 보낸 user와 같은 대기실에 있는 클라이언트들에게 채팅을 보낸 user의 idx와 user가 보낸 메시지를 전송한다.
 
 ### 2. data
 
