@@ -1,4 +1,4 @@
-## Sammary
+## Summary
 Event Name | Function 
 ---- | ----
 room-create | [방 생성](#방-생성)
