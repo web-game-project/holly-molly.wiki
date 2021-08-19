@@ -11,7 +11,8 @@ room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
 room-member-color | [색 변경](#색-변경)
 room-host | [방장 변경](#방장-변경)
-chatting | [채팅](#채팅)
+send-chat| [채팅 보내기](#채팅-보내기)
+get-chat | [채팅 받기](#채팅-받기)
 <br>
 
 ## 방 생성
@@ -277,13 +278,41 @@ user_idx | number | 방장 user의 index
 ```
 <br>
 
-## 채팅
+## 채팅 보내기
 Event Name | Description 
 ---- | ----
-chatting | 같은 대기실에 있는 클라이언트들에게 클라이언트에게 메시지 전송
+send-chat | 특정 클라이언트가 메시지 전송
  
 ### 1. detail
-(같은 대기실에 있는 user가 새 메시지를 전송했을 때) user가 전송한 메시지를 채팅방에 표시하기 위해 <br>
+같은 대기실에 있는 사람들에게 메시지를 전송하기 위해 <br>
+클라이언트가 서버로 메시지를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+user_idx | number | 발신자 index
+user_name | string | 발신자 이름
+msg | string | 전송할 메시지
+
+### 3. data 예제
+```javascript
+{
+    "user_idx" : 10,
+    "user_name" : "hailie",
+    "msg" : "누가 봐도 j가 사람이다!!!"
+}
+```
+<br>
+
+## 채팅 받기
+Event Name | Description 
+---- | ----
+get-chat | 같은 대기실에 있는 클라이언트들에게 클라이언트에게 메시지 전송
+ 
+### 1. detail
+(user가 새 메시지를 전송했을 때, 즉 클라이언트로부터 'send-chat' 이벤트를 받았을 때) <br>
+받은 메시지를 같은 대기실에 있는 클라이언트의 채팅방에 표시하기 위해 <br>
 서버에서 채팅을 보낸 user와 같은 대기실에 있는 클라이언트들에게 채팅을 보낸 user의 idx와 user가 보낸 메시지를 전송한다.
 
 ### 2. data
