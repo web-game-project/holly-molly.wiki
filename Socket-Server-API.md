@@ -3,15 +3,15 @@ Event Name | Function
 ---- | ----
 rooms-create | [방 생성](#방-생성)
 rooms-delete | [방 삭제](#방-삭제)
-rooms-edit | [방-정보-수정](#방-정보-수정)
+rooms-edit | [방 정보 수정](#방-정보-수정)
 rooms-member-count | [방 멤버 변동](#방-멤버-변동)
-rooms-game-start | [방 상태 변동(시작/대기)-대기실 리스트](#방-상태-변동-(대기실-리스트))
+rooms-game-start | [방 상태 변동 (대기실 리스트)](#방-상태-변동-전체)
 room-entry | [방 입장](#방-입장)
 room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
 room-member-color | [색 변경](#색-변경)
 room-host | [방장 변경](#방장-변경)
-room-game-start | [방 상태 변동(시작/대기 상태)-대기실](#방-상태-변동-(대기실))
+room-game-start | [방 상태 변동 (대기실)](#방-상태-변동-대기실)
 send-chat| [채팅 보내기](#채팅-보내기)
 get-chat | [채팅 받기](#채팅-받기)
 <br>
@@ -128,7 +128,7 @@ room_member_count | number | 방의 인원
 ```
 <br>
 
-## 방 상태 변동 (대기실 리스트)
+## 방 상태 변동 (전체)
 Event Name | Description 
 ---- | ----
 rooms-game-start | 모든 클라이언트들에게 수정된 대기실 상태 전송
