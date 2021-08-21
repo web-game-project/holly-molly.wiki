@@ -26,6 +26,38 @@ DELETE | /game/exit/{user-idx} | [비정상 종료](#비정상-종료)|
 <br>
 
 ## 인증 관련 오류 코드
+### 1. detail
+각 리퀘스트가 처리될 때 거치는 인증에는 총 2가지가 존재한다.<br>
+1. 로그인한 사용자인지 검증<br>
+   /login을 제외한 모든 api가 로직이 처리되기 전 해당 인증을 거친다.
+2. 특정 대기실의 인원(방장, 방원)인지 검증<br>
+   [Summary](#Summary)의 /waiting-room/user-color~/game/exit/{user-idx}가 로직이 처리되기 전 해당 인증을 거친다. <br>
+
+1번 인증 실패 시 status code가 401인 response가, <br>
+2번 인증 실패 시 status code가 403인 response가 전송되며 <br>
+request에 대한 로직은 실행되지 않는다.
+
+### 2. response 및 예제
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지
+<br>
+
+``` ❌ status code : 401 ```
+```javascript
+{
+    "message": "로그인 후 이용해주세요."
+}
+```
+<br>
+
+``` ❌ status code : 403 ```
+```javascript
+{
+    "message": "대기실/게임의 참여자가 아닙니다."
+}
+```
 
 
 <br>
@@ -142,6 +174,7 @@ POST | /room | 게임 대기실 생성
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
+<br>
 
 ### 2. request body
 
@@ -235,6 +268,7 @@ waiting_room_member_list[].user_idx | number | 회원의 인덱스
 waiting_room_member_list[].user_name | string | 회원의 이름
 waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
 user_list[ ].user_ready | boolean | 사용자의 ready 상태
+<br>
 
 
 ``` ❌ status code : 400 ```
@@ -311,6 +345,8 @@ user_color | number | 사용자가 선택한 색
 
 Name | Type | Description
 ---- | ---- | ----
+<br>
+
 
 ``` ❌ status code : 400 ```
 
@@ -502,6 +538,8 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
 
 Name | Type | Description
 ---- | ---- | ----
+<br>
+
 
 ``` ❌ status code : 403 ```
 
@@ -548,7 +586,6 @@ room_idx| number | 대기실 방 번호
 <br>
 
 ### 3. response
-- success
 
 ``` ✔️ status code : 200 ```
 
@@ -562,27 +599,17 @@ user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | number | 사용자의 color 번호
+<br>
 
-- fail
-
-설명 : url 조작해서 들어왔는데, 로그인 되지 않았을 때
-
-``` ❌ status code : 401 ```
-
-Name | Type | Description
----- | ---- | ----
-message | string | 예외에 대한 메시지
-
-- fail 
-
-설명 : url 조작해서 들어왔는데, 게임 멤버가 아닐 때
 
 ``` ❌ status code : 403 ```
 
 Name | Type | Description
 ---- | ---- | ----
-message | string | 예외에 대한 메시지
+message | string | 예외에 대한 메시지(방장이 아니라 게임을 시작할 권한이 없음)
+
 <br>
+
 
 ### 4. request 예제
 ```javascript
@@ -640,6 +667,11 @@ user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | number | 사용자의 color 번호
 <br>
 
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(방장이 아니라 게임을 시작할 권한이 없음)
 ### 4. request 예제
 ```javascript
 {
@@ -738,6 +770,21 @@ Name | Type | Description
 ---- | ---- | ----
 <br>
 
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(마피아가 아님)
+
+<br>
+
+### 4. request 예제
+```javascript
+{
+    "game_idx": 1, 
+    "game_set_no": 2
+}
+```
 ### 4. request 예제
 ```javascript
 {
