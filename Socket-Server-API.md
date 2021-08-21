@@ -1,17 +1,16 @@
 ## Summary
 Event Name | Function 
 ---- | ----
-rooms-create | [방 생성](#방-생성)
-rooms-delete | [방 삭제](#방-삭제)
-rooms-edit | [방 정보 수정](#방-정보-수정)
-rooms-member-count | [방 멤버 변동](#방-멤버-변동)
-rooms-game-start | [방 상태 변동 (대기실 리스트)](#방-상태-변동-전체)
+room-create | [방 생성](#방-생성)
+room-delete | [방 삭제](#방-삭제)
+room-edit | [방 정보 수정](#방-정보-수정)
+room-member-count | [방 멤버 변동](#방-멤버-변동)
+room-game-start | [방 상태 변동](#방-상태-변동)
 room-entry | [방 입장](#방-입장)
 room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
 room-member-color | [색 변경](#색-변경)
 room-host | [방장 변경](#방장-변경)
-room-game-start | [방 상태 변동 (대기실)](#방-상태-변동-대기실)
 send-chat| [채팅 보내기](#채팅-보내기)
 get-chat | [채팅 받기](#채팅-받기)
 send-position | [그림 좌표 전송](#그림-좌표-전송)
@@ -21,7 +20,7 @@ send-position | [그림 좌표 전송](#그림-좌표-전송)
 
 Event Name | Description 
 ---- | ----
-rooms-create | 모든 클라이언트들에게 새로 생성된 대기실 정보 전송
+room-create | 모든 클라이언트들에게 새로 생성된 대기실 정보 전송
 
 ### 1. detail
 생성된 대기실을 대기실 리스트에 추가하기 위해  <br>
@@ -55,7 +54,7 @@ game_status | string | 대기실 상태(게임중/대기중)
 
 Event Name | Description 
 ---- | ----
-rooms-delete | 모든 클라이언트들에게 삭제된 대기실 정보 전송
+room-delete | 모든 클라이언트들에게 삭제된 대기실 정보 전송
  
 ### 1. detail
 삭제된 대기실을 대기실 리스트에서 제거하기 위해 <br>
@@ -78,7 +77,7 @@ room_idx | number | 삭제하는 방 인덱스
 ## 방 정보 수정
 Event Name | Description 
 ---- | ----
-rooms-edit | 모든 클라이언트들에게 수정된 대기실 정보 전송 
+room-edit | 모든 클라이언트들에게 수정된 대기실 정보 전송 
 
 ### 1. detail
 수정된 대기실 정보를 대기실 리스트에 반영하기 위해 <br> 
@@ -107,7 +106,7 @@ room_start_member_cnt | number | 수정한 방의 게임 시작 인원 (정원)
 ## 방 멤버 변동
 Event Name | Description 
 ---- | ----
-rooms-member-count | 모든 클라이언트들에게 수정된 대기실 인원 수 전송
+room-member-count | 모든 클라이언트들에게 수정된 대기실 인원 수 전송
  
 ### 1. detail
 (특정 대기실에 사용자가 입장/퇴장 시) 수정된 대기실 인원 수를 대기실 리스트에 반영하기 위해 <br>
@@ -129,13 +128,15 @@ room_member_count | number | 방의 인원
 ```
 <br>
 
-## 방 상태 변동 (전체)
+## 방 상태 변동
 Event Name | Description 
 ---- | ----
-rooms-game-start | 모든 클라이언트들에게 수정된 대기실 상태 전송
+room-game-start | 모든 클라이언트들에게 수정된 대기실 상태 전송
  
 ### 1. detail
-(특정 대기실이 게임 시작/게임 종료 시) 수정된 대기실의 상태를 대기실 리스트에 반영하기 위해 <br>
+특정 대기실이 게임 시작/게임 종료 시 발생하는 이벤트로, 총 2가지 경우를 위해 전송한다. <br>
+1. 수정된 대기실의 상태를 대기실 리스트에 반영하기 위해 <br>
+2. (게임이 시작된) 대기실의 클라이언트들에게 게임이 시작되었음을 알려주기 위해 <br>
 서버에서 모든 클라이언트들에게 수정된 대기실의 상태를 전송한다.
 
 ### 2. data
@@ -276,29 +277,6 @@ user_idx | number | 방장 user의 index
 ```javascript
 {
     "user_idx" : 10
-}
-```
-<br>
-
-## 방 상태 변동 (대기실)
-Event Name | Description 
----- | ----
-room-game-start | 대기실 클라이언트들에게 게임 시작 상태 전송
- 
-### 1. detail
-(방장이 게임을 시작했을 시) 대기실의 클라이언트들에게 게임이 시작했음을 알려주기 위해 <br>
-서버에서 게임이 시작한 대기실의 클라이언트들에게 게임이 시작되었음을 전송한다.
-
-### 2. data
-
-Name | Type | Description
----- | ---- | ----
-game_status | string | 대기실 상태(게임중/대기중)
-
-### 3. data 예제
-```javascript
-{
-    "game_status" : "waiting"
 }
 ```
 <br>
