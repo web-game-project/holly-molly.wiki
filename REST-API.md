@@ -24,6 +24,7 @@ GET | /game/final-result/{game-idx} | [최종 결과](#최종-결과)|
 DELETE | /game/exit/{user-idx} | [비정상 종료](#비정상-종료)|
 
 <br>
+
 ## 인증 관련 오류 코드
 
 
