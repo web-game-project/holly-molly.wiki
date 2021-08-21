@@ -4,6 +4,7 @@
 ## Summary
 메소드 | 경로 | 기능|  
 ---- | ---- | ----
+. | . | [인증 관련 오류 코드](#인증-관련-오류-코드)| 
 POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
 GET | /room | [방 리스트 조회](#방-리스트-조회) |
 POST | /room| [방 생성](#방-생성) |
@@ -21,6 +22,10 @@ POST | /game/vote-result/{game_set_idx}/{game_set_no} | [투표 결과](#투표-
 POST | /game/interim-result | [중간 결과](#중간-결과)|
 GET | /game/final-result/{game-idx} | [최종 결과](#최종-결과)|
 DELETE | /game/exit/{user-idx} | [비정상 종료](#비정상-종료)|
+
+<br>
+## 인증 관련 오류 코드
+
 
 <br>
 
