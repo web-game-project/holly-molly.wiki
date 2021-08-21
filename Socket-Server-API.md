@@ -11,8 +11,8 @@ room-exit | [방 퇴장](#방-퇴장)
 room-member-ready | [레디 상태 변경](#레디-상태-변경)
 room-member-color | [색 변경](#색-변경)
 room-host | [방장 변경](#방장-변경)
-send-chat| [채팅 보내기](#채팅-보내기)
-get-chat | [채팅 받기](#채팅-받기)
+chat| [채팅 보내기](#채팅-보내기)
+chat | [채팅 받기](#채팅-받기)
 send-position | [그림 좌표 전송](#그림-좌표-전송)
 <br>
 
@@ -314,10 +314,10 @@ msg | string | 전송할 메시지
 ## 채팅 받기
 Event Name | Description 
 ---- | ----
-chat | 같은 대기실에 있는 클라이언트들에게 클라이언트에게 메시지 전송
+chat | 같은 대기실에 있는 클라이언트에게 메시지 전송
  
 ### 1. detail
-(user가 새 메시지를 전송했을 때, 즉 클라이언트로부터 'send-chat' 이벤트를 받았을 때) <br>
+(user가 새 메시지를 전송했을 때, 즉 클라이언트로부터 'chat' 이벤트를 받았을 때) <br>
 받은 메시지를 같은 대기실에 있는 클라이언트의 채팅방에 표시하기 위해 <br>
 서버에서 채팅을 보낸 user와 같은 대기실에 있는 클라이언트들에게 채팅을 보낸 user의 idx와 user가 보낸 메시지를 전송한다.
 
@@ -343,30 +343,62 @@ msg | string | 전송할 메시지
 
 Event Name | Description 
 ---- | ----
-draw | 같은 대기실에 있는 클라이언트들에게 클라이언트에게 그림 좌표 전송
+draw | 같은 대기실에 있는 클라이언트들에게 그리고 있는 그림의 좌표 전송
 
 ### 1. detail
-생성된 대기실을 대기실 리스트에 추가하기 위해  <br>
-서버에서 모든 클라이언트들에게 새로 생성된 대기실 정보를 전송한다.
+같은 대기실에 있는 사람들에게 그리고 있는 그림의 좌표를 전송하기 위해 <br>
+서버에서 모든 클라이언트들에게 그림의 좌표를 전송한다.
 
 ### 2. data
 
 Name | Type | Description
 ---- | ---- | ----
 color | string | 그림 그리는 유저의 색
-x1 | number | 시작 좌표 x
-y1 | number | 시작 좌표 y
-x2 | number | 끝 좌표 x
-y2 | number | 끝 좌표 y
+previous_x| number | 전의 좌표 x
+previous_y | number | 전의 좌표 y
+current_x | number | 현재 좌표 x
+current_y | number | 현재 좌표 y
 
 ### 3. data 예제
 ```javascript
 {
    color: '#000000',
-   x1: 374.3999996185303,
-   y1: 358.3999996185303,
-   x2: 374.3999996185303,
-   y2: 358.3999996185303
+   previous_x: 374.3999996185303,
+   previous_y : 358.3999996185303,
+   current_x : 374.3999996185303,
+   current_y: 358.3999996185303
+}
+<br>
+
+## 그림 좌표 받기
+
+Event Name | Description 
+---- | ----
+draw | 같은 대기실에 있는 클라이언트들에게서 받는 그림 좌표 
+
+### 1. detail
+(user가 좌표를 전송했을 때, 즉 클라이언트로부터 'draw' 이벤트를 받았을 때) <br>
+받은 좌표를 같은 대기실에 있는 클라이언트의 그림판에 그리기 위해 <br>
+서버에서 좌표를 보낸 user와 같은 대기실에 있는 클라이언트들에게 채팅을 보낸 user가 보낸 좌표를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+color | string | 그림 그리는 유저의 색
+previous_x| number | 전의 좌표 x
+previous_y | number | 전의 좌표 y
+current_x | number | 현재 좌표 x
+current_y | number | 현재 좌표 y
+
+### 3. data 예제
+```javascript
+{
+   color: '#000000',
+   previous_x: 374.3999996185303,
+   previous_y : 358.3999996185303,
+   current_x : 374.3999996185303,
+   current_y: 358.3999996185303
 }
 ```
 <br>
