@@ -4,13 +4,13 @@ Event Name | Function
 create room | [방 생성](#방-생성)
 delete room | [방 삭제](#방-삭제)
 edit room | [방 정보 수정](#방-정보-수정)
-room member count | [방 멤버 변동](#방-멤버-변동)
-start room game | [방 상태 변동](#방-상태-변동)
-room entry | [방 입장](#방-입장)
+change member count | [방 멤버 변동](#방-멤버-변동)
+start game | [방 상태 변동](#방-상태-변동)
+enter room | [방 입장](#방-입장)
 exit room | [방 퇴장](#방-퇴장)
-room member ready | [레디 상태 변경](#레디-상태-변경)
-room member color | [색 변경](#색-변경)
-room host | [방장 변경](#방장-변경)
+change member ready | [레디 상태 변경](#레디-상태-변경)
+change member color | [색 변경](#색-변경)
+change host | [방장 변경](#방장-변경)
 chat| [채팅 보내기](#채팅-보내기)
 chat | [채팅 받기](#채팅-받기)
 draw | [그림 좌표 전송](#그림-좌표-전송)
@@ -107,7 +107,7 @@ room_start_member_cnt | number | 수정한 방의 게임 시작 인원 (정원)
 ## 방 멤버 변동
 Event Name | Description 
 ---- | ----
-room member count | 모든 클라이언트들에게 수정된 대기실 인원 수 전송
+change member count | 모든 클라이언트들에게 수정된 대기실 인원 수 전송
  
 ### 1. detail
 (특정 대기실에 사용자가 입장/퇴장 시) 수정된 대기실 인원 수를 대기실 리스트에 반영하기 위해 <br>
@@ -132,7 +132,7 @@ room_member_count | number | 방의 인원
 ## 방 상태 변동
 Event Name | Description 
 ---- | ----
-start game room | 모든 클라이언트들에게 수정된 대기실 상태 전송
+start game | 모든 클라이언트들에게 수정된 대기실 상태 전송
  
 ### 1. detail
 특정 대기실이 게임 시작/게임 종료 시 발생하는 이벤트로, 총 2가지 경우를 위해 전송한다. <br>
@@ -160,7 +160,7 @@ game_status | string | 대기실 상태(게임중/대기중)
 ## 방 입장
 Event Name | Description 
 ---- | ----
-room entry | 같은 대기실에 있는 클라이언트들에게 새로 들어온 user에 대한 정보 전송
+enter room | 같은 대기실에 있는 클라이언트들에게 새로 들어온 user에 대한 정보 전송
 
 ### 1. detail
 새로 들어온 user의 정보를 대기실에 표시하기 위해 <br>
@@ -212,7 +212,7 @@ user_idx | number | 나간 user의 index
 ## 레디 상태 변경
 Event Name | Description 
 ---- | ----
-room member ready | 같은 대기실에 있는 클라이언트들에게 user의 레디 상태 전송
+change member ready | 같은 대기실에 있는 클라이언트들에게 user의 레디 상태 전송
  
 ### 1. detail
 (user가 ready 상태를 변경하면) 변경된 user의 ready 상태를 대기실에 표시 및 반영하기 위해 <br>
@@ -237,7 +237,7 @@ user_ready | boolean | user의 (변경된) 레디 상태
 ## 색 변경
 Event Name | Description 
 ---- | ----
-room member color | 같은 대기실에 있는 클라이언트들에게 바뀐 색 정보 전송
+change member color | 같은 대기실에 있는 클라이언트들에게 바뀐 색 정보 전송
  
 ### 1. detail
 (user가 색을 변경하면) 변경된 user의 바뀐 색을 대기실에 표시 및 반영하기 위해 <br>
@@ -262,7 +262,7 @@ user_color | number | user의 (변경된) 색
 ## 방장 변경
 Event Name | Description 
 ---- | ----
-room host | 같은 대기실에 있는 클라이언트들에게 바뀐 방장에 대한 정보 전송
+change host | 같은 대기실에 있는 클라이언트들에게 바뀐 방장에 대한 정보 전송
  
 ### 1. detail
 (방장이 대기실에서 퇴장하여 방장이 변경되었을 때) <br> 
