@@ -11,17 +11,17 @@ POST | /room| [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
 PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
-DELETE | /waiting-room/exit | [정상 종료](#정상-종료)|
-GET | /waiting-room/info/{room-idx} | [대기실 정보 조회](#대기실-정보-조회)|
+DELETE | /waiting-room/exit/{waitingRoomIdx} | [정상 종료](#정상-종료)|
+GET | /waiting-room/info/{roomIdx} | [대기실 정보 조회](#대기실-정보-조회)|
 PUT | /waiting-room/info | [대기실 정보 수정](#대기실-정보-수정)|
 POST | /game/start | [게임 시작](#게임-시작)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 POST | /game/mafia-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
-POST | /game/vote-result/{game_set_idx}/{game_set_no} | [투표 결과](#투표-결과)|
-POST | /game/interim-result | [중간 결과](#중간-결과)|
-GET | /game/final-result/{game-idx} | [최종 결과](#최종-결과)|
-DELETE | /game/exit/{user-idx} | [비정상 종료](#비정상-종료)|
+POST | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
+GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
+GET | /game/final-result/{gameIdx} | [최종 결과](#최종-결과)|
+DELETE | /game/exit/{userIdx} | [비정상 종료](#비정상-종료)|
 
 <br>
 
@@ -136,7 +136,7 @@ Name | Type | Description
 ---- | ---- | ----
 total_room_cnt | number | 전체 대기실 개수
 room_list[] | list | 해당 페이지에 표시할 대기실 리스트
-room_list[].room_idx | number | 게임 대기실 번호
+room_list[].room_idx | number | 게임 대기실 인덱스
 room_list[].room_name | string | 게임 대기실 제목
 room_list[].room_mode | string | 게임 대기실 난이도
 room_list[].room_start_member_cnt | number | 게임 시작 인원(정원)
@@ -323,7 +323,7 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
 ## 색 변경
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /game/user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
+PATCH | /waiting-room/user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
 <br>
 
 ### 1. request parameter
@@ -374,7 +374,7 @@ message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
 ## 준비 상태 변경
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /gaeme/user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PATCH | /waiting-room/user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
 <br>
 
 ### 1. request parameter
@@ -418,13 +418,14 @@ Name | Type | Description
 ## 정상 종료
 Method | Path | Description
 ---- | ---- | ----
-DELETE | /waiting-room/exit | 대기실에서 대기실 리스트로 돌아가는 경우
+DELETE | /waiting-room/exit/{waitingRoomIdx} | 대기실에서 대기실 리스트로 돌아가는 경우
 <br>
 
 ### 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
+waitingRoomIdx | path | number | required | 대기실 인덱스
 <br>
 
 ### 2. request body
@@ -451,6 +452,7 @@ Name | Type | Description
 
 ### 5. response 예제
 ```javascript
+{}
 ```
 
 <br>
@@ -459,7 +461,7 @@ Name | Type | Description
 ## 대기실 정보 조회
 Method | Path | Description
 ---- | ---- | ----
-GET | /waiting-room/info/{room-idx} | 대기실에서 대기실 정보 조회하고자 할 때
+GET | /waiting-room/info/{roomIdx} | 대기실에서 대기실 정보 조회하고자 할 때
 <br>
 
 ### 1. request parameter
@@ -582,7 +584,7 @@ Name | In | Type | Required | Description
 
 Name | Type | Description
 ---- | ---- | ----
-room_idx| number | 대기실 방 번호
+room_idx| number | 대기실 방 인덱스
 <br>
 
 ### 3. response
@@ -591,8 +593,8 @@ room_idx| number | 대기실 방 번호
 
 Name | Type | Description
 ---- | ---- | ----
-game_idx | number | 게임 시작했을 때의 게임 번호
-game_set_idx | number | 첫 번째 set 번호
+game_idx | number | 게임 시작했을 때의 게임 인덱스
+game_set_idx | number | 첫 번째 set 인덱스
 keyword | string | 첫 번째 판의 키워드
 user_role | string | 게임의 사용자 역할
 user_list[ ] | list | 게임방의 멤버들의 목록
@@ -806,7 +808,7 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 ## 투표 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/vote-result/{game_set_idx}/{game_set_no} | 세트의 투표 결과 반환
+GET | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반환
 <br>
 
 ### 1. request parameter
@@ -879,7 +881,7 @@ vote_rank[ ].game_rank_no | number | 득표 순위
 ## 중간 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/interim-result/{game_set_no} | 게임 중간 결과 반환
+GET | /game/interim-result/{gameIdx} | 게임 중간 결과 반환
 <br>
 
 ### 1. request parameter 
@@ -923,7 +925,7 @@ winner | string | 어느 팀이 이겼는지 (마피아 / 시민)
 ## 최종 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/final-result/{game-idx} | 모든 게임이 끝나고 최종 결과를 반환
+GET | /game/final-result/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반환
 <br>
 
 ### 1. request parameter
