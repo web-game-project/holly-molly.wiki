@@ -374,7 +374,7 @@ message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
 ## 준비 상태 변경
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /waiting-room/user-ready | 닉네임 적고 시작하기 누를 때, 아이디 생성하고 회원 정보 반환
+PATCH | /waiting-room/user-ready | 대기실에서 사용자가 준비 상태를 변경하고자 하는 경우
 <br>
 
 ### 1. request parameter
