@@ -5,7 +5,7 @@ create room | [방 생성](#방-생성)
 delete room | [방 삭제](#방-삭제)
 edit room | [방 정보 수정](#방-정보-수정)
 change member count | [방 멤버 변동](#방-멤버-변동)
-start game | [방 상태 변동](#방-상태-변동)
+change game | [방 상태 변동](#방-상태-변동)
 enter room | [방 입장](#방-입장)
 exit room | [방 퇴장](#방-퇴장)
 change member ready | [레디 상태 변경](#레디-상태-변경)
@@ -15,6 +15,7 @@ chat| [채팅 보내기](#채팅-보내기)
 chat | [채팅 받기](#채팅-받기)
 draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
+submit mafia answer | [마피아 답안 제출 완료](#마피아-답안-제출-완료)
 <br>
 
 ## 방 생성
@@ -132,12 +133,12 @@ room_member_count | number | 방의 인원
 ## 방 상태 변동
 Event Name | Description 
 ---- | ----
-start game | 모든 클라이언트들에게 수정된 대기실 상태 전송
+change game | 모든 클라이언트들에게 수정된 대기실 상태 전송
  
 ### 1. detail
 특정 대기실이 게임 시작/게임 종료 시 발생하는 이벤트로, 총 2가지 경우를 위해 전송한다. <br>
 1. 수정된 대기실의 상태를 대기실 리스트에 반영하기 위해 <br>
-2. (게임이 시작된) 대기실의 클라이언트들에게 게임이 시작되었음을 알려주기 위해 <br>
+2. (게임이 시작된) 대기실의 클라이언트들에게 게임이 시작되었음/게임이 종료되었음을 알려주기 위해 <br>
 
 서버에서 모든 클라이언트들에게 수정된 대기실의 상태를 전송한다.
 
@@ -189,11 +190,11 @@ user_ready | boolean | 새로 들어온 user의 ready 상태
 ## 방 퇴장
 Event Name | Description 
 ---- | ----
-exit room| 같은 대기실에 있던 클라이언트들에게 퇴장한 user에 대한 정보 전송
+exit room| 같은 대기실/게임방에 있던 클라이언트들에게 퇴장한 user에 대한 정보 전송
  
 ### 1. detail
-대기실에서 퇴장한 user를 대기실에 표시 및 반영하기 위해 <br>
-서버에서 퇴장한 user와 같은 대기실에 있는 클라이언트들에게 퇴장한 user의 idx를 전송한다.
+대기실/게임에서 퇴장한 user를 대기실/게임에 표시 및 반영하기 위해 <br>
+서버에서 퇴장한 user와 같은 대기실/게임에 있는 클라이언트들에게 퇴장한 user의 idx를 전송한다.
 
 ### 2. data
 
@@ -401,6 +402,65 @@ current_y | number | 현재 좌표 y
    previous_y : 358.3999996185303,
    current_x : 374.3999996185303,
    current_y: 358.3999996185303
+}
+```
+<br>
+
+## 세트 시작
+
+Event Name | Description 
+---- | ----
+start set | 게임의 다음 세트가 시작되었음을 알림 
+
+### 1. detail
+(게임의 다음 세트가 시작되었을 때=방장이 다음 세트 시작 request를 날렸을 때) <br>
+방장과 같은 게임방에 있는 클라이언트들에게 다음 세트가 시작했음을 알리기 위해<br>
+서버에서 마피아와 같은 게임방에 있는 클라이언트들에게 마피아가 답안을 제출했음을 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+before_game_set_img | string | 이전 세트의 그림판 사진
+before_game_set_keyword | string | 이전 세트의 키워드
+current_set_keyword | string | 현재 세트의 키워드
+user_list[ ] | list | 게임방의 멤버들의 목록
+user_list[ ].user_idx | number | 사용자의 인덱스
+user_list[ ].game_member_order | number | 사용자의 순서
+user_list[ ].user_color | number | 사용자의 color 번호
+
+### 3. data 예제
+```javascript
+{
+    "before_game_set_img": "이미지url",
+    "before_game_set_keyword": "음식",  
+    "current_set_keyword":"동화", 
+    "user_role":"mafia", 
+    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
+}
+```
+<br>
+## 마피아 답안 제출 완료
+
+Event Name | Description 
+---- | ----
+submit mafia answer | 게임방의 클라이언트들에게서 마피아가 답안을 제출했다고 알림 
+
+### 1. detail
+(게임의 마피아가 답안을 제출했을 때) <br>
+답안 제출을 완료했음/제출 시간이 지났음을 같은 게임방에 있는 클라이언트에게 알리기 위해<br>
+서버에서 마피아와 같은 게임방에 있는 클라이언트들에게 마피아가 답안을 제출했음을 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+mafia_submit | boolean | 마피아가 답안을 제출하거나 제출 시간이 지났음을 의미
+
+### 3. data 예제
+```javascript
+{
+   mafia_submit: true
 }
 ```
 <br>
