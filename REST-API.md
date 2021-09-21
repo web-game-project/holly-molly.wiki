@@ -11,7 +11,7 @@ POST | /room| [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
 PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
-DELETE | /waiting-room/exit/{waitingRoomIdx} | [정상 종료](#정상-종료)|
+DELETE | /waiting-room/exit/{waitingRoomIdx} | [대기실 나가기](#대기실-나가기)|
 GET | /waiting-room/info/{roomIdx} | [대기실 정보 조회](#대기실-정보-조회)|
 PUT | /waiting-room/info | [대기실 정보 수정](#대기실-정보-수정)|
 POST | /game/start | [게임 시작](#게임-시작)|
@@ -415,7 +415,7 @@ Name | Type | Description
 <br>
 
 
-## 정상 종료
+## 대기실 나가기
 Method | Path | Description
 ---- | ---- | ----
 DELETE | /waiting-room/exit/{waitingRoomIdx} | 대기실에서 대기실 리스트로 돌아가는 경우
@@ -572,7 +572,7 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 ## 게임 시작
 Method | Path | Description
 ---- | ---- | ----
-POST | /game/start | 대기실에서 게임을 시작하면 게임 정보 추가
+POST | /game/start | 대기실에서 게임을 시작하면 게임 정보 추가, 방장이 게임 시작 버튼을 누른 경우.
 
 1. request parameter 
 
@@ -637,7 +637,7 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 ## 세트 시작
 Method | Path | Description
 ---- | ---- | ----
-POST | /game/set | 다음 set 시작할 때 set 생성하고, set에 대한 정보 반환
+POST | /game/set | 다음 set 시작할 때 set 생성하고, set에 대한 정보 반환, 방장만 요청할 수 있다.
 <br>
 
 ### 1. request parameter
