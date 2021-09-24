@@ -365,7 +365,7 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
     "room_idx": 2,
     "room_name": "어서오세요", 
     "room_code": "SCSK19",
-    "room_private": false,
+    "room_private": 0,
     "room_mode": "easy", 
     "room_start_member_cnt": 5 
 }
