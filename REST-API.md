@@ -370,7 +370,6 @@ room_start_member_cnt | number | 대기실 시작 인원 (정원)
     "room_start_member_cnt": 5 
 }
 ```
-
 <br>
 
 
@@ -422,6 +421,14 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 }
 ```
 <br>
+
+## 5. response 예제
+```javascript
+{}
+```
+<br>
+
+
 
 ## 색 변경
 Method | Path | Description
@@ -554,14 +561,6 @@ Name | Type | Description
 <br>
 
 ### 5. response 예제
-```javascript
-{}
-```
-
-<br>
-
-
-## 5. response 예제
 ```javascript
 {}
 ```
