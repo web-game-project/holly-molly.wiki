@@ -11,6 +11,7 @@ POST | /room| [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
 GET | /room/info/{roomIdx} | [대기실 정보 조회](#대기실-정보-조회)|
 PUT | /room/info | [대기실 정보 수정](#대기실-정보-수정)|
+DELETE | /room/{roomIdx} | [방 삭제](#방-삭제)|
 PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
 DELETE | /waiting-room/exit/{waitingRoomIdx} | [대기실 나가기](#대기실-나가기)|
@@ -429,11 +430,10 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 <br>
 
 
-
-## 색 변경
+## 대기실 정보 수정
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /waiting-room/user-color | 대기실에서 사용자가 색을 변경하고자 하는 경우
+PUT | /room/info | 대기실 정보 수정
 <br>
 
 ### 1. request parameter
@@ -446,7 +446,10 @@ Name | In | Type | Required | Description
 
 Name | Type | Description
 ---- | ---- | ----
-user_color | number | 사용자가 선택한 색
+room_idx | number | 대기실 인덱스
+room_name | string | 대기실 제목
+room_mode | string | 대기실 난이도 (easy/hard)
+room_start_member_cnt | number | 대기실 시작 인원 (정원)
 <br>
 
 ### 3. response
@@ -458,18 +461,60 @@ Name | Type | Description
 <br>
 
 
-``` ❌ status code : 400 ```
+``` ❌ status code : 403 ```
 
 Name | Type | Description
 ---- | ---- | ----
-message | string | 색 변경 실패 이유(다른 사람이 이미 선택)
+message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한이 없음-방장이 아님)
 <br>
 
 ### 4. request 예제
 ```javascript
 {
-    "user_color": 3
+    "room_idx": 2,
+    "room_name": "어서오세요", 
+    "room_mode": "easy", 
+    "room_start_member_cnt": 5,
 }
+```
+<br>
+
+## 5. response 예제
+```javascript
+{}
+```
+<br>
+
+
+## 방 삭제
+Method | Path | Description
+---- | ---- | ----
+DELETE| /room/{roomIdx} | 대기실에서 사용자가 색을 변경하고자 하는 경우
+<br>
+
+### 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 3. response
+
+``` ✔️ status code : 201 ```
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 4. request 예제
+```javascript
+{}
 ```
 <br>
 
