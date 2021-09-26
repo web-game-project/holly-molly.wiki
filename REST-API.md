@@ -525,6 +525,51 @@ Name | Type | Description
 
 <br>
 
+## 색 변경
+Method | Path | Description
+---- | ---- | ----
+PATCH | /waiting-room/user-color | 대기실에서 사용자의 색을 변경하고자 하는 경우
+<br>
+
+### 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+room_idx | number | 대기실 인덱스
+user_color | number | 색 인덱스
+<br>
+
+### 3. response
+
+``` ✔️ status code : 201 ```
+
+Name | Type | Description
+---- | ---- | ----
+
+<br>
+
+### 4. request 예제
+```javascript
+{
+    "room_idx": 1,
+    "user_color": 1
+}
+```
+<br>
+
+### 5. response 예제
+```javascript
+{}
+```
+
+<br>
+
 
 ## 준비 상태 변경
 Method | Path | Description
@@ -542,6 +587,7 @@ Name | In | Type | Required | Description
 
 Name | Type | Description
 ---- | ---- | ----
+room_idx | number | 대기실 인덱스
 user_ready| boolean | 레디 여부
 <br>
 
@@ -557,6 +603,7 @@ Name | Type | Description
 ### 4. request 예제
 ```javascript
 {
+    "room_idx": 1,
     "user_ready": true
 }
 ```
