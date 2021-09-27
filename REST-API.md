@@ -19,7 +19,7 @@ POST | /game/start | [게임 시작](#게임-시작)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 POST | /game/mafia-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
-GET | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
+PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
 GET | /game/final-result/{gameIdx} | [최종 결과](#최종-결과)|
 DELETE | /game/exit/{userIdx} | [비정상 종료](#비정상-종료)|
@@ -899,7 +899,7 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 ## 투표 결과
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반환
+PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반환
 <br>
 
 ### 1. request parameter
