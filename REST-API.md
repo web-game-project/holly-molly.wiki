@@ -90,7 +90,7 @@ name | string | 사용자가 입력한 이름
 Name | Type | Description
 ---- | ---- | ----
 access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
-refresh_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+refresh_token | string | jwt 토큰
 <br>
 
 ### 4. request 예제
@@ -128,7 +128,7 @@ Name | In | Type | Required | Description
 Name| Type | Description
 ---- | ---- | ----
 access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
-refresh_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+refresh_token | string | jwt 토큰
 <br>
 
 ### 3. response
