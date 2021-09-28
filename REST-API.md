@@ -6,7 +6,7 @@
 ---- | ---- | ----
 . | . | [인증 관련 오류 코드](#인증-관련-오류-코드)| 
 POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
-POST | /refresh | [access token 갱신](#access-token-갱신) |
+POST | /login/refresh | [access token 갱신](#access-token-갱신) |
 GET | /room | [방 리스트 조회](#방-리스트-조회) |
 POST | /room| [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
@@ -114,7 +114,7 @@ refresh_token | string | jwt 토큰
 ## access token 갱신
 Method | Path| Description
 ---- | ---- | ----
-POST | /refresh | 반환
+POST | /login/refresh | 반환
 <br>
 
 ### 1.  request parameter
