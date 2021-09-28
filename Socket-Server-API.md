@@ -1,6 +1,7 @@
 ## Summary
 Event Name | Function 
 ---- | ----
+error | [유효하지 않은 token](유효하지-않은-token)
 create room | [방 생성](#방-생성)
 delete room | [방 삭제](#방-삭제)
 edit room | [방 정보 수정](#방-정보-수정)
@@ -17,6 +18,30 @@ draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
 submit mafia answer | [마피아 답안 제출 완료](#마피아-답안-제출-완료)
+<br>
+
+## 유효하지 않은 token
+
+Event Name | Description 
+---- | ----
+error | auth token 정보가 유효하지 않을 때
+
+### 1. detail
+클라이언트가 connection을 시도했을 때, auth token 값이 유효하지 않으면 <br>
+서버에서 해당 클라이언트에게 token 값이 유효하지 않다고 알리며 disconnect한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 메시지 내용
+
+### 3. data 예제
+```javascript
+{
+    "message": "auth token이 유효하지 않습니다."
+}
+```
 <br>
 
 ## 방 생성
