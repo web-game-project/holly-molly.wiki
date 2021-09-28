@@ -1,7 +1,7 @@
 ## Summary
 Event Name | Function 
 ---- | ----
-error | [유효하지 않은 token](유효하지-않은-token)
+error | [유효하지 않은 token](#유효하지-않은-token)
 create room | [방 생성](#방-생성)
 delete room | [방 삭제](#방-삭제)
 edit room | [방 정보 수정](#방-정보-수정)
@@ -34,7 +34,7 @@ error | auth token 정보가 유효하지 않을 때
 
 Name | Type | Description
 ---- | ---- | ----
-message | string | 메시지 내용
+message | string | 에러 메시지 내용
 
 ### 3. data 예제
 ```javascript
