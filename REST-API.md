@@ -6,6 +6,7 @@
 ---- | ---- | ----
 . | . | [인증 관련 오류 코드](#인증-관련-오류-코드)| 
 POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
+POST | /refresh | [access token 갱신](#access-token-갱신) |
 GET | /room | [방 리스트 조회](#방-리스트-조회) |
 POST | /room| [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
@@ -88,7 +89,8 @@ name | string | 사용자가 입력한 이름
 
 Name | Type | Description
 ---- | ---- | ----
-token | string | jwt 토큰(암호화된 user_idx와 user_name)
+access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+refresh_token | string | jwt 토큰(암호화된 user_idx와 user_name)
 <br>
 
 ### 4. request 예제
@@ -102,7 +104,55 @@ token | string | jwt 토큰(암호화된 user_idx와 user_name)
 ### 5. response 예제
 ```javascript
 {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE",
+    "refresh_token": "eyJ1c2VyX2lkeCI6MzB9sInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiI.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
+}
+```
+
+<br>
+
+## access token 갱신
+Method | Path| Description
+---- | ---- | ----
+POST | /refresh | 반환
+<br>
+
+### 1.  request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+<br>
+
+### 2. request body
+
+Name| Type | Description
+---- | ---- | ----
+access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+refresh_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+<br>
+
+### 3. response
+
+``` ✔️ status code : 201 ```
+
+Name | Type | Description
+---- | ---- | ----
+access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
+<br>
+
+### 4. request 예제
+```javascript
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE",
+    "refresh_token": "eyJ1c2VyX2lkeCI6MzB9sInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiI.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
+}
+```
+<br>
+
+### 5. response 예제
+```javascript
+{
+    "access_token": "Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL.eyJ1c2VyX2lkeCI6MzB9.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ95G7ckxE"
 }
 ```
 
