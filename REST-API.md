@@ -127,7 +127,6 @@ Name | In | Type | Required | Description
 
 Name| Type | Description
 ---- | ---- | ----
-access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
 refresh_token | string | jwt 토큰
 <br>
 
@@ -143,7 +142,6 @@ access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
 ### 4. request 예제
 ```javascript
 {
-    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE",
     "refresh_token": "eyJ1c2VyX2lkeCI6MzB9sInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiI.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
 }
 ```
