@@ -379,7 +379,7 @@ GET | /room/info/{roomIdx} | 대기실에서 대기실 정보 조회하고자 �
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room-idx | path | number | false | 대기실 인덱스
+roomIdx | path | number | true | 대기실 인덱스
 <br>
 
 ### 2. request body
@@ -544,6 +544,7 @@ DELETE| /room/{roomIdx} | 대기실에서 사용자가 색을 변경하고자 �
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
+roomIdx | path | number | true | 대기실 인덱스
 <br>
 
 ### 2. request body
@@ -668,14 +669,14 @@ Name | Type | Description
 ## 대기실 나가기
 Method | Path | Description
 ---- | ---- | ----
-DELETE | /waiting-room/exit/{waitingRoomIdx} | 대기실에서 대기실 리스트로 돌아가는 경우
+DELETE | /waiting-room/exit/{roomIdx} | 대기실에서 대기실 리스트로 돌아가는 경우
 <br>
 
 ### 1. request parameter
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-waitingRoomIdx | path | number | required | 대기실 인덱스
+roomIdx| path | number | true | 대기실 인덱스
 <br>
 
 ### 2. request body
@@ -954,8 +955,8 @@ PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-game_set_idx | path | number | true | 게임 인덱스
-game_set_no | path | number | true | 세트 순서
+gameSetIdx| path | number | true | 게임 인덱스
+gameSetNo| path | number | true | 세트 순서
 <br>
 
 ### 2. request body
@@ -990,11 +991,6 @@ vote_rank[ ].game_rank_no | number | 득표 순위
 
 ### 4. request 예제
 ```javascript
-{
-    "game_set_idx" : 1, 
-    "game_set_no": 1, 
-    "user_idx":1
-}
 ```
 <br>
 
@@ -1027,7 +1023,7 @@ GET | /game/interim-result/{gameIdx} | 게임 중간 결과 반환
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-game_set_idx | path | number | true | 게임 세트 인덱스
+gameIdx| path | number | true | 게임 인덱스
 <br>
 
 ### 2. request body
@@ -1071,7 +1067,7 @@ GET | /game/final-result/{gameIdx} | 모든 게임이 끝나고 최종 결과를
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-game-idx | path | number | true | 게임 인덱스
+gameIdx| path | number | true | 게임 인덱스
 <br>
 
 ### 2. request body
@@ -1098,6 +1094,11 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
 
 ### 4. request 예제
 ```javascript
+```
+<br>
+
+### 5. response 예제
+```javascript
 {
     ""one_game_set_mafia_score": 1, 
     "two_game_set_mafia_score": 2, 
@@ -1108,12 +1109,6 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
     "three_game_set_citizen_score": 0, 
     "total_game_set_citizen_score": 3 
 }
-```
-<br>
-
-### 5. response 예제
-```javascript
-{}
 ```
 
 <br>
