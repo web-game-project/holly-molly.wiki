@@ -466,7 +466,7 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
     "room_idx": 2,
     "room_name": "어서오세요", 
     "room_mode": "easy", 
-    "room_start_member_cnt": 5,
+    "room_start_member_cnt": 5
 }
 ```
 <br>
@@ -522,7 +522,7 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
     "room_idx": 2,
     "room_name": "어서오세요", 
     "room_mode": "easy", 
-    "room_start_member_cnt": 5,
+    "room_start_member_cnt": 5
 }
 ```
 <br>
