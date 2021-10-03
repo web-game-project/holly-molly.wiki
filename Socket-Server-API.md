@@ -368,6 +368,7 @@ current_y | number | 현재 좌표 y
 ### 3. data 예제
 ```javascript
 {
+   room_idx: 1,
    color: '#000000',
    previous_x: 374.3999996185303,
    previous_y : 358.3999996185303,
