@@ -358,6 +358,7 @@ draw | 같은 대기실에 있는 클라이언트들에게 그리고 있는 그�
 
 Name | Type | Description
 ---- | ---- | ----
+room_idx | number | 그림 그리는 사람의 room index
 color | string | 그림 그리는 유저의 색
 previous_x| number | 전의 좌표 x
 previous_y | number | 전의 좌표 y
