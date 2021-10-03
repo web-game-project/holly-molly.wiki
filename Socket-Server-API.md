@@ -372,11 +372,13 @@ current_y | number | 현재 좌표 y
 ```javascript
 {
    "room_idx": 1,
-   "color": "#000000",
-   "previous_x": 374.3999996185303,
-   "previous_y": 358.3999996185303,
-   "current_x": 374.3999996185303,
-   "current_y": 358.3999996185303
+   "draw_info": {
+       "color": "#000000",
+       "previous_x": 374.3999996185303,
+       "previous_y": 358.3999996185303,
+       "current_x": 374.3999996185303,
+       "current_y": 358.3999996185303
+   }
 }
 ```
 <br>
