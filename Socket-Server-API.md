@@ -5,7 +5,7 @@ create room | [방 생성](#방-생성)
 delete room | [방 삭제](#방-삭제)
 edit room | [방 정보 수정](#방-정보-수정)
 change member count | [방 멤버 변동](#방-멤버-변동)
-change game | [방 상태 변동](#방-상태-변동)
+change game status | [방 상태 변동](#방-상태-변동)
 enter room | [방 입장](#방-입장)
 exit room | [방 퇴장](#방-퇴장)
 change member ready | [레디 상태 변경](#레디-상태-변경)
@@ -139,7 +139,7 @@ room_member_count | number | 방의 인원
 ## 방 상태 변동
 Event Name | Description 
 ---- | ----
-change game | 모든 클라이언트들에게 수정된 대기실 상태 전송
+change game status | 모든 클라이언트들에게 수정된 대기실 상태 전송
  
 ### 1. detail
 특정 대기실이 게임 시작/게임 종료 시 발생하는 이벤트로, 총 2가지 경우를 위해 전송한다. <br>
