@@ -783,7 +783,6 @@ GET | /game/member/{gameIdx} | 대기실에서 게임을 시작하면 게임 정
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx | path| number | true | 게임 인덱스
-userIdx | query | number| true | 사용자 인덱스
 <br>
 
 ### 2. request body
