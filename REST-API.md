@@ -17,9 +17,10 @@ PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
 DELETE | /waiting-room/exit/{waitingRoomIdx} | [대기실 나가기](#대기실-나가기)|
 POST | /game/start | [게임 시작](#게임-시작)|
+GET | /game/member/{gameIdx} | [게임 멤버 정보 조회](#게임-시작)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
-POST | /game/mafia-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
+POST | /game/human-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
 PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
 GET | /game/final-result/{gameIdx} | [최종 결과](#최종-결과)|
@@ -736,8 +737,6 @@ Name | Type | Description
 ---- | ---- | ----
 game_idx | number | 게임 시작했을 때의 게임 인덱스
 game_set_idx | number | 첫 번째 set 인덱스
-keyword | string | 첫 번째 판의 키워드
-user_role | string | 게임의 사용자 역할
 user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
@@ -767,13 +766,67 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 {
     "game_idx": 2,
     "game_set_idx": 1,
-    "keyword": "동화",
-    "user_role": "maifa",
     "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
 }
 ```
 
 <br>
+
+
+## 게임 멤버 정보 조회
+Method | Path | Description
+---- | ---- | ----
+GET | /game/member/{gameIdx} | 대기실에서 게임을 시작하면 게임 정보 추가, 방장이 게임 시작 버튼을 누른 경우.
+
+1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+gameIdx | path| number | true | 게임 인덱스
+userIdx | query | number| true | 사용자 인덱스
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 3. response
+
+``` ✔️ status code : 200 ```
+
+Name | Type | Description
+---- | ---- | ----
+keyword | string | 첫 번째 판의 키워드
+user_role | string | 게임의 사용자 역할
+<br>
+
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(방장이 아니라 게임을 시작할 권한이 없음)
+
+<br>
+
+
+### 4. request 예제
+```javascript
+```
+<br>
+
+### 5. response 예제
+```javascript
+{
+    "keyword": "동화",
+    "user_role": "maifa"
+}
+```
+
+<br>
+
 
 ## 세트 시작
 Method | Path | Description
@@ -830,7 +883,7 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
     "before_game_set_img": "이미지url",
     "before_game_set_keyword": "음식",  
     "current_set_keyword":"동화", 
-    "user_role":"mafia", 
+    "user_role":"ghost", 
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
 }
 ```
@@ -887,7 +940,7 @@ result | string | 성공 여부
 ## 마피아 제시어 입력
 Method | Path | Description
 ---- | ---- | ----
-POST | /game/mafia-keyword | 마피아가 입력한 답안을 저장
+POST | /game/human-keyword | 마피아가 입력한 답안을 저장
 <br>
 
 ### 1. request parameter 
@@ -902,7 +955,7 @@ Name | Type | Description
 ---- | ---- | ----
 game_set_idx | number | 게임 세트 인덱스
 game_set_no | number | 세트 순서
-game_set_mafia_answer | string | 마피아가 입력한 답안
+game_set_human_answer | string | 마피아가 입력한 답안
 <br>
 
 ### 3. response
@@ -933,7 +986,7 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 {
     "game_set_idx": 1,
     "game_set_no": 1,
-    "game_set_mafia_answer": "신데렐라"
+    "game_set_human_answer": "신데렐라"
 }
 ```
 <br>
@@ -1083,14 +1136,14 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
-one_game_set_mafia_score | number | 첫 번째 set 의 마피아 점수
-two_game_set_mafia_score | number | 두 번째 set 의 마피아 점수
-three_game_set_mafia_score | number | 세 번째 set 의 마피아 점수
-total_game_set_mafia_score | number | 모든 set의 마피아 점수
-one_game_set_citizen_score | number | 첫 번째 set 의 시민 점수
-two_game_set_citizen_score | number | 두 번째 set 의 시민 점수
-three_game_set_citizen_score | number | 세 번째 set 의 시민 점수
-total_game_set_citizen_score | number | 모든 set의 시민 점수
+one_game_set_human_score | number | 첫 번째 set 의 마피아 점수
+two_game_set_human_score | number | 두 번째 set 의 마피아 점수
+three_game_set_human_score | number | 세 번째 set 의 마피아 점수
+total_game_set_human_score | number | 모든 set의 마피아 점수
+one_game_set_ghost_score | number | 첫 번째 set 의 시민 점수
+two_game_set_ghost_score | number | 두 번째 set 의 시민 점수
+three_game_set_ghost_score | number | 세 번째 set 의 시민 점수
+total_game_set_ghost_score | number | 모든 set의 시민 점수
 <br>
 
 ### 4. request 예제
@@ -1101,14 +1154,14 @@ total_game_set_citizen_score | number | 모든 set의 시민 점수
 ### 5. response 예제
 ```javascript
 {
-    ""one_game_set_mafia_score": 1, 
-    "two_game_set_mafia_score": 2, 
-    "three_game_set_mafia_score": 0, 
-    "total_game_set_mafia_score": 3,
-    "one_game_set_citizen_score": 1,
-    "two_game_set_citizen_score": 2, 
-    "three_game_set_citizen_score": 0, 
-    "total_game_set_citizen_score": 3 
+    ""one_game_set_human_score": 1, 
+    "two_game_set_human_score": 2, 
+    "three_game_set_human_score": 0, 
+    "total_game_set_human_score": 3,
+    "one_game_set_ghost_score": 1,
+    "two_game_set_ghost_score": 2, 
+    "three_game_set_ghost_score": 0, 
+    "total_game_set_ghost_score": 3 
 }
 ```
 <br>
