@@ -169,7 +169,7 @@ Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 room_start_row | query | number | false | 페이지 번호
 room_mode | query | string | false | 들어가고자 하는 방의 조건(난이도)(easy / hard)
-room_start-member_cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
+room_start_member_cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
 <br>
 
 ### 2. request body
