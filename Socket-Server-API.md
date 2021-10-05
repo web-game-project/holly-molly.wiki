@@ -17,6 +17,7 @@ draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
 submit mafia answer | [마피아 답안 제출 완료](#마피아-답안-제출-완료)
+start game | [게임 시작 정보](#게임-시작-정보)
 
 
 <br>
@@ -475,3 +476,36 @@ mafia_submit | boolean | 마피아가 답안을 제출하거나 제출 시간이
 }
 ```
 <br>
+
+
+## 게임 시작 정보
+
+Event Name | Description 
+---- | ----
+start game | 모든 클라이언트들에게 게임 정보 전달
+
+### 1. detail
+게임을 시작할 때 생성되는 정보를 전달하기 위해  <br>
+서버에서 같은 대기실에 있는 모든 클라이언트들에게 새로 생성된 대기실 정보를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+game_idx | number | 게임 시작했을 때의 게임 인덱스
+game_set_idx | number | 첫 번째 set 인덱스
+user_list[ ] | list | 게임방의 멤버들의 목록
+user_list[ ].user_idx | number | 사용자의 인덱스
+user_list[ ].game_member_order | number | 사용자의 순서
+user_list[ ].user_color | number | 사용자의 color 번호
+
+### 3. data 예제
+```javascript
+{
+    "game_idx": 2,
+    "game_set_idx": 1,
+    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
+}
+```
+<br>
+
