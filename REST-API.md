@@ -8,7 +8,7 @@
 POST | /login | [아이디 생성 및 접속](#아이디-생성-및-접속) |
 POST | /login/refresh | [access token 갱신](#access-token-갱신) |
 GET | /room | [방 리스트 조회](#방-리스트-조회) |
-POST | /room/create | [방 생성](#방-생성) |
+POST | /room | [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
 GET | /room/info/{roomIdx} | [대기실 정보 조회](#대기실-정보-조회)|
 PUT | /room/info | [대기실 정보 수정](#대기실-정보-수정)|
@@ -218,7 +218,7 @@ room_list[].room_status | string | 대기실 상태(게임중/대기중)
 ## 방 생성
 Method | Path | Description
 ---- | ---- | ----
-POST | /room/create | 게임 대기실 생성
+POST | /room | 게임 대기실 생성
 <br>
 
 ### 1. request parameter
