@@ -40,7 +40,7 @@ room_name| string | 방 제목
 room_mode | string | 방의 게임 난이도
 room_start_member_cnt | number | 게임 시작 인원 (정원)
 room_current_member_cnt | number | 게임 현재 인원
-game_status | string | 대기실 상태(게임중/대기중)
+room_status | string | 대기실 상태(게임중/대기중)
 
 ### 3. data 예제
 ```javascript
@@ -50,7 +50,7 @@ game_status | string | 대기실 상태(게임중/대기중)
     "room_private": false,
     "room_start_member_cnt": 5,
     "room_current_member_cnt": 1,
-    "game_status": "waiting"
+    "room_status": "waiting"
 }
 ```
 <br>
@@ -153,13 +153,13 @@ change game status | 모든 클라이언트들에게 수정된 대기실 상태 
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 방의 인덱스
-game_status | string | 대기실 상태(게임중/대기중)
+room_status | string | 대기실 상태(게임중/대기중)
 
 ### 3. data 예제
 ```javascript
 {
     "room_idx" : 1,
-    "game_status" : "waiting"
+    "room_status" : "waiting"
 }
 ```
 <br>
