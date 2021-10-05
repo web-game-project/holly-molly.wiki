@@ -181,15 +181,13 @@ Name | Type | Description
 user_idx | number | 새로 들어온 user의 index 
 user_name | string | 새로 들어온 user의 name
 user_color | string | 새로 들어온 user의 color
-user_ready | boolean | 새로 들어온 user의 ready 상태
 
 ### 3. data 예제
 ```javascript
 {
     "user_idx" : 10,
     "user_name " : "hailie",
-    "user_color" : 1,
-    "user_ready" : false
+    "user_color" : 1
 }
 ```
 <br>
