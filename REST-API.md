@@ -192,7 +192,7 @@ room_list[].room_name | string | 게임 대기실 제목
 room_list[].room_mode | string | 게임 대기실 난이도
 room_list[].room_start_member_cnt | number | 게임 시작 인원(정원)
 room_list[].room_current_member_cnt | number | 현재 대기실 인원
-room_list[].game_status | string | 대기실 상태(게임중/대기중)
+room_list[].room_status | string | 대기실 상태(게임중/대기중)
 
 <br>
 
@@ -207,8 +207,8 @@ room_list[].game_status | string | 대기실 상태(게임중/대기중)
 {
     "total_room_cnt": 25,
     "room_list":
-        [{"room_idx":1, "room_name":"어서와", "room_mode":"easy", "room_start_member_cnt":5, "room_current_member_cnt":4, "game_status":"waiting"}, 
-         {"room_idx":2, "room_name":"초보환영", "room_mode":"hard", "room_start_member_cnt":4, "room_current_member_cnt":2, "game_status":"playing"}]
+        [{"room_idx":1, "room_name":"어서와", "room_mode":"easy", "room_start_member_cnt":5, "room_current_member_cnt":4, "room_status":"waiting"}, 
+         {"room_idx":2, "room_name":"초보환영", "room_mode":"hard", "room_start_member_cnt":4, "room_current_member_cnt":2, "room_status":"playing"}]
 }
 ```
 
