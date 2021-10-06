@@ -1188,7 +1188,7 @@ Name | Type | Description
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 204 ```
 
 Name | Type | Description
 ---- | ---- | ----
@@ -1237,7 +1237,7 @@ Name | Type | Description
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 204 ```
 
 Name | Type | Description
 ---- | ---- | ----
