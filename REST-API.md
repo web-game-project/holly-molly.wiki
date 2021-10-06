@@ -1,6 +1,3 @@
-### API server URL : http://localhost:3000 (임시)
-### FILE server URL : http://localhost/files (임시)
-
 ## Summary
 메소드 | 경로 | 기능|  
 ---- | ---- | ----
