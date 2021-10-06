@@ -1211,7 +1211,7 @@ message | string | 종료 못 하는 이유(권한이 없음-방장이 아님)
 
 ### 5. response 예제
 ```javascript
-{}
+
 ```
 
 <br>
@@ -1251,5 +1251,5 @@ Name | Type | Description
 
 ### 5. response 예제
 ```javascript
-{}
+
 ```
