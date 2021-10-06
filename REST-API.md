@@ -1194,6 +1194,15 @@ Name | Type | Description
 ---- | ---- | ----
 <br>
 
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 종료 못 하는 이유(권한이 없음-방장이 아님)
+
+<br>
+
 ### 4. request 예제
 ```javascript
 {}
