@@ -24,7 +24,7 @@ POST | /game/human-keyword | [마피아 제시어 입력](#마피아-제시어-�
 PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
 GET | /game/final-result/{gameIdx} | [최종 결과](#최종-결과)|
-DELETE | /game/finish/{gameIdx} | [게임 종료](#게임-종료)|
+DELETE | /game/{gameIdx} | [게임 종료](#게임-종료)|
 DELETE | /game/exit | [비정상 종료](#비정상-종료)|
 
 <br>
@@ -1169,7 +1169,7 @@ total_game_set_ghost_score | number | 모든 set의 시민 점수
 
 Method | Path | Description
 ---- | ---- | ----
-DELETE| /game/finish/{gameIdx} | 게임이 모두 끝나고 방장이 대기실로 돌아가기 전에 게임 완료를 알리는 요청. 게임 관련 정보가 삭제된다.
+DELETE| /game/{gameIdx} | 게임이 모두 끝나고 방장이 대기실로 돌아가기 전에 게임 완료를 알리는 요청. 게임 관련 정보가 삭제된다.
 <br>
 
 ### 1. request parameter
