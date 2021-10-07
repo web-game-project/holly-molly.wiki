@@ -444,7 +444,6 @@ user_list[ ].user_color | number | 사용자의 color 번호
     "before_game_set_img": "이미지url",
     "before_game_set_keyword": "음식",  
     "current_set_keyword":"동화", 
-    "user_role":"mafia", 
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
 }
 ```
