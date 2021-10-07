@@ -936,7 +936,7 @@ result | string | 성공 여부
 ## 마피아 제시어 입력
 Method | Path | Description
 ---- | ---- | ----
-POST | /game/human-keyword | 마피아가 입력한 답안을 저장
+POST | /game/human-keyword | 마피아가 입력한 답안을 저장, 시간 내에 입력 안했을 시에도 빈값을 전송
 <br>
 
 ### 1. request parameter 
