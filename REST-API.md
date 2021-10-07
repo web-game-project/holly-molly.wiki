@@ -972,13 +972,6 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 ### 4. request 예제
 ```javascript
 {
-    "game_idx": 1, 
-    "game_set_no": 2
-}
-```
-### 4. request 예제
-```javascript
-{
     "game_set_idx": 1,
     "game_set_no": 1,
     "game_set_human_answer": "신데렐라"
