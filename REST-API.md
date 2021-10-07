@@ -879,7 +879,6 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
     "before_game_set_img": "이미지url",
     "before_game_set_keyword": "음식",  
     "current_set_keyword":"동화", 
-    "user_role":"ghost", 
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
 }
 ```
