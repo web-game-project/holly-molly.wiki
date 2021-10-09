@@ -14,7 +14,7 @@ PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
 DELETE | /waiting-room/exit/{waitingRoomIdx} | [대기실 나가기](#대기실-나가기)|
 POST | /game/start | [게임 시작](#게임-시작)|
-GET | /game/member/{gameIdx} | [게임 멤버 정보 조회](#게임-시작)|
+GET | /game/member/{gameIdx} | [게임 멤버 정보 조회](#게임-멤버-정보-조회)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 POST | /game/human-keyword | [마피아 제시어 입력](#마피아-제시어-입력)|
