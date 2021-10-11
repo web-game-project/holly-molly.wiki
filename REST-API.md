@@ -229,6 +229,7 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 room_name | string | 게임 대기실 이름
+
 room_mode | string | 게임 대기실 난이도
 room_private | boolean | 게임 대기실 비밀방/공개방
 room_start_member_cnt | number | 게임 시작 인원(정원)
@@ -242,6 +243,7 @@ room_start_member_cnt | number | 게임 시작 인원(정원)
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 생성된 방의 인덱스
+room_code | string | 생성된 방의 초대코드
 <br>
 
 ### 4. request 예제
@@ -258,7 +260,8 @@ room_idx | number | 생성된 방의 인덱스
 ### 5. response 예제
 ```javascript
 {
-    "room_idx": "1"
+    "room_idx": "1",
+    "room_code": "DAK212S"
 }
 ```
 
@@ -308,6 +311,8 @@ room_start_member_cnt | number | false | 들어가고자 하는 방의 조건(�
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 대기실 인덱스
+room_name | string | 대기실 제목
+room_code | string | 대기실 초대 코드
 room_start_member_cnt | number | 게임 시작 인원(정원)
 room_current_member_cnt | number | 게임 현재 인원
 leader_idx | number | 방장 인덱스
@@ -357,6 +362,8 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
 ```javascript
 {
    "room_idx" : 2,
+   "room_name": "초보자 환영",
+   "room_code": "DAK212S",
    "room_start_member_cnt" : 6,
    "room_current_member_cnt":4,
    "leader_idx":3, 
