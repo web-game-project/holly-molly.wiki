@@ -17,6 +17,7 @@ POST | /game/start | [게임 시작](#게임-시작)|
 GET | /game/member/{gameIdx} | [게임 멤버 정보 조회](#게임-멤버-정보-조회)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
+GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전체-결과-조회)|
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
 PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
@@ -923,6 +924,59 @@ result | string | 성공 여부
 ### 5. response 예제
 ```javascript
 {}
+```
+
+<br>
+
+## 투표 전체 결과 조회
+Method | Path | Description
+---- | ---- | ----
+GET | /game/vote-result/{gameSetIdx} | 투표 전체 결과 조회(인간만 가능)
+<br>
+
+### 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+gameSetIdx | path | number | true | 게임 세트 인덱스
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 3. response
+
+``` ✔️ status code : 200 ```
+
+Name | Type | Description
+---- | ---- | ----
+vote_rank[] | list | 득표수 순위(후보) 리스트
+vote_rank[].user_idx | number | 사용자 인덱스
+vote_rank[].user_name | string | 사용자 이름
+vote_rank[].game_rank_no | number | 득표 순위
+<br>
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(인간이 아님)
+
+<br>
+
+### 4. request 예제
+```javascript
+```
+<br>
+
+### 5. response 예제
+```javascript
+{
+    "vote_rank": [{"user_idx": 1, "user_name": "홍길동", "game_rank_no": 2}, {}, ...]
+}
 ```
 
 <br>
