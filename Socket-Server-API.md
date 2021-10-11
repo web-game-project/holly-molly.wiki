@@ -16,6 +16,7 @@ chat | [채팅 받기](#채팅-받기)
 draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
+vote | [투표 결과](#투표-결과)
 submit human answer | [인간 답안 제출 완료](#인간-답안-제출-완료)
 start game | [게임 시작 정보](#게임-시작-정보)
 get interim result | [중간 결과](#중간-결과)
@@ -432,6 +433,7 @@ start set | 게임의 다음 세트가 시작되었음을 알림
 Name | Type | Description
 ---- | ---- | ----
 before_game_set_img | string | 이전 세트의 그림판 사진
+before_game_set_human_answer | string | 이전 세트의 인간이 입력한 답안
 before_game_set_keyword | string | 이전 세트의 키워드
 current_set_keyword | string | 현재 세트의 키워드
 user_list[ ] | list | 게임방의 멤버들의 목록
@@ -443,12 +445,42 @@ user_list[ ].user_color | number | 사용자의 color 번호
 ```javascript
 {
     "before_game_set_img": "이미지url",
-    "before_game_set_keyword": "음식",  
+    "before_game_set_keyword": "카레",  
+    "before_game_set_human_answer": "망고",
     "current_set_keyword":"동화", 
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
 }
 ```
 <br>
+
+## 투표 결과
+
+Event Name | Description 
+---- | ----
+vote | 게임방의 클라이언트들이 모두 투표를 완료하여 투표 결과를 전송
+
+### 1. detail
+게임방의 클라이언트들이 모두 투표를 완료하여, 투표 결과를 게임방에 있는 클라이언트에게 알리기 위해<br>
+서버에서 게임방에 있는 클라이언트들에게 투표 결과를 전송한다.<br>
+이 정보는 인간, 유령 모두에게 전송되는 결과이다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+vote_rank[] | list | 득표수 순위(후보) 리스트
+vote_rank[].user_idx | number | 사용자 인덱스
+vote_rank[].user_name | string | 사용자 이름
+vote_rank[].game_rank_no | number | 득표 순위
+
+### 3. data 예제
+```javascript
+{
+    "vote_rank": [{"user_idx": 1, "user_name": "홍길동", "game_rank_no": 2}, {}, ...]
+}
+```
+<br>
+
 
 ## 인간 답안 제출 완료
 
