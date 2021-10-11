@@ -899,7 +899,6 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 game_set_idx | number | 게임 세트 인덱스
-game_set_no | number | 세트 순서
 user_idx | number | 투표할 사용자의 인덱스 ( ❗️ 투표할 사용자를 선택하지 않았다면 기본값으로 -1 전송 )
 <br>
 
@@ -916,7 +915,6 @@ result | string | 성공 여부
 ```javascript
 {
     "game_set_idx": 1,
-    "game_set_no": 1,
     "user_idx": 1
 }
 ```
@@ -946,7 +944,6 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 game_set_idx | number | 게임 세트 인덱스
-game_set_no | number | 세트 순서
 game_set_human_answer | string | 마피아가 입력한 답안
 <br>
 
@@ -970,7 +967,6 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 ```javascript
 {
     "game_set_idx": 1,
-    "game_set_no": 1,
     "game_set_human_answer": "신데렐라"
 }
 ```
