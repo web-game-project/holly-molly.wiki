@@ -318,8 +318,8 @@ leader_idx | number | 방장 인덱스
 waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
 waiting_room_member_list[].user_idx | number | 회원의 인덱스
 waiting_room_member_list[].user_name | string | 회원의 이름
-waiting_room_member_list[].user_color | number | 회원의 색(0부터 시작)
-user_list[ ].user_ready | boolean | 사용자의 ready 상태
+waiting_room_member_list[].wrm_user_color | number | 회원의 색(0부터 시작)
+waiting_room_member_list[].wrm_user_ready | boolean | 사용자의 ready 상태
 <br>
 
 
@@ -367,8 +367,8 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
    "room_current_member_cnt":4,
    "leader_idx":3, 
    "waiting_room_member_list":
-   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2, "user_ready": false},
-    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1, "user_ready": true}]
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2, "wrm_user_ready": false},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1, "wrm_user_ready": true}]
 }
 ```
 
