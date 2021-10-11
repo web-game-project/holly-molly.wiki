@@ -228,7 +228,6 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 room_name | string | 게임 대기실 이름
-
 room_mode | string | 게임 대기실 난이도
 room_private | boolean | 게임 대기실 비밀방/공개방
 room_start_member_cnt | number | 게임 시작 인원(정원)
