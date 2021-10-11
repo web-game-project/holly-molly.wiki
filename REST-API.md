@@ -21,8 +21,7 @@ GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
 PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
-GET | /game/final-result/{gameIdx} | [최종 결과](#최종-결과)|
-DELETE | /game/{gameIdx} | [게임 종료](#게임-종료)|
+DELETE | /game/final/{gameIdx} | [최종 결과 및 게임 종료](#최종-결과-및-게임-종료)|
 DELETE | /game/exit | [비정상 종료](#비정상-종료)|
 
 <br>
@@ -1063,10 +1062,10 @@ Name | Type | Description
 <br>
 
 
-## 최종 결과
+## 최종 결과 및 게임 종료
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/final-result/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반환
+DELETE | /game/final/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반환하는 이벤트 호출 및 게임 종료
 <br>
 
 ### 1. request parameter
@@ -1074,47 +1073,6 @@ GET | /game/final-result/{gameIdx} | 모든 게임이 끝나고 최종 결과를
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx| path | number | true | 게임 인덱스
-<br>
-
-### 2. request body
-
-Name | Type | Description
----- | ---- | ----
-<br>
-
-### 3. response
-
-``` ✔️ status code : 200 ```
-
-Name | Type | Description
----- | ---- | ----
-<br>
-
-### 4. request 예제
-```javascript
-```
-<br>
-
-### 5. response 예제
-```javascript
-{}
-
-```
-<br>
-
-## 게임 종료
-
-Method | Path | Description
----- | ---- | ----
-DELETE| /game/{gameIdx} | 게임이 모두 끝나고 방장이 대기실로 돌아가기 전에 게임 완료를 알리는 요청. 게임 관련 정보가 삭제된다.
-<br>
-
-### 1. request parameter
-
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-gameIdx| path | number | true | 게임 인덱스
-
 <br>
 
 ### 2. request body
@@ -1131,26 +1089,14 @@ Name | Type | Description
 ---- | ---- | ----
 <br>
 
-
-``` ❌ status code : 403 ```
-
-Name | Type | Description
----- | ---- | ----
-message | string | 종료 못 하는 이유(권한이 없음-방장이 아님)
-
-<br>
-
 ### 4. request 예제
 ```javascript
-{}
 ```
 <br>
 
 ### 5. response 예제
 ```javascript
-
 ```
-
 <br>
 
 ## 비정상 종료
