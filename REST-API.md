@@ -19,7 +19,6 @@ POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전체-결과-조회)|
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
-PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | [투표 결과](#투표-결과)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
 DELETE | /game/final/{gameIdx} | [최종 결과 및 게임 종료](#최종-결과-및-게임-종료)|
 DELETE | /game/exit | [비정상 종료](#비정상-종료)|
@@ -843,7 +842,7 @@ game_set_no | number | 세트 순서
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 201 ```
 
 Name | Type | Description
 ---- | ---- | ----
@@ -893,7 +892,7 @@ user_idx | number | 투표할 사용자의 인덱스 ( ❗️ 투표할 사용�
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 201 ```
 
 Name | Type | Description
 ---- | ---- | ----
@@ -991,7 +990,7 @@ game_set_human_answer | string | 인간이 입력한 답안
 
 ### 3. response
 
-``` ✔️ status code : 200 ```
+``` ✔️ status code : 201 ```
 
 Name | Type | Description
 ---- | ---- | ----
