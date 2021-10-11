@@ -48,9 +48,9 @@ room_status | string | 대기실 상태(게임중/대기중)
 ### 3. data 예제
 ```javascript
 {
-    "room_name": "초보자 환영",
-    "room_mode": "easy",
-    "room_private": false,
+    "room_idx": 30,
+    "room_name": "이거만하고잘거다",
+    "room_mode": "hard",
     "room_start_member_cnt": 5,
     "room_current_member_cnt": 1,
     "room_status": "waiting"
