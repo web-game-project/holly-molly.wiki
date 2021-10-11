@@ -16,7 +16,7 @@ chat | [채팅 받기](#채팅-받기)
 draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
-submit mafia answer | [마피아 답안 제출 완료](#마피아-답안-제출-완료)
+submit human answer | [인간 답안 제출 완료](#인간-답안-제출-완료)
 start game | [게임 시작 정보](#게임-시작-정보)
 
 
@@ -449,27 +449,27 @@ user_list[ ].user_color | number | 사용자의 color 번호
 ```
 <br>
 
-## 마피아 답안 제출 완료
+## 인간 답안 제출 완료
 
 Event Name | Description 
 ---- | ----
-submit mafia answer | 게임방의 클라이언트들에게서 마피아가 답안을 제출했다고 알림 
+submit human answer | 게임방의 클라이언트들에게서 인간이 답안을 제출했다고 알림 
 
 ### 1. detail
-(게임의 마피아가 답안을 제출했을 때) <br>
+(게임의 인간이 답안을 제출했을 때) <br>
 답안 제출을 완료했음/제출 시간이 지났음을 같은 게임방에 있는 클라이언트에게 알리기 위해<br>
-서버에서 마피아와 같은 게임방에 있는 클라이언트들에게 마피아가 답안을 제출했음을 전송한다.
+서버에서 인간과 같은 게임방에 있는 클라이언트들에게 인간이 답안을 제출했음을 전송한다.
 
 ### 2. data
 
 Name | Type | Description
 ---- | ---- | ----
-mafia_submit | boolean | 마피아가 답안을 제출하거나 제출 시간이 지났음을 의미
+human_submit | boolean | 인간이 답안을 제출하거나 제출 시간이 지났음을 의미
 
 ### 3. data 예제
 ```javascript
 {
-   mafia_submit: true
+   human_submit: true
 }
 ```
 <br>
