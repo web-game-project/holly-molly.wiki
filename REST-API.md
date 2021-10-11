@@ -732,12 +732,6 @@ room_idx| number | 대기실 방 인덱스
 
 Name | Type | Description
 ---- | ---- | ----
-game_idx | number | 게임 시작했을 때의 게임 인덱스
-game_set_idx | number | 첫 번째 set 인덱스
-user_list[ ] | list | 게임방의 멤버들의 목록
-user_list[ ].user_idx | number | 사용자의 인덱스
-user_list[ ].game_member_order | number | 사용자의 순서
-user_list[ ].user_color | number | 사용자의 color 번호
 <br>
 
 
@@ -1075,7 +1069,6 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
-winner | string | 어느 팀이 이겼는지 (마피아 / 시민)
 <br>
 
 ### 4. request 예제
@@ -1117,14 +1110,6 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
-one_game_set_human_score | number | 첫 번째 set 의 마피아 점수
-two_game_set_human_score | number | 두 번째 set 의 마피아 점수
-three_game_set_human_score | number | 세 번째 set 의 마피아 점수
-total_game_set_human_score | number | 모든 set의 마피아 점수
-one_game_set_ghost_score | number | 첫 번째 set 의 시민 점수
-two_game_set_ghost_score | number | 두 번째 set 의 시민 점수
-three_game_set_ghost_score | number | 세 번째 set 의 시민 점수
-total_game_set_ghost_score | number | 모든 set의 시민 점수
 <br>
 
 ### 4. request 예제
