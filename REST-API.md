@@ -986,7 +986,7 @@ message | string | 예외에 대한 메시지(마피아가 아님)
 ## 투표 결과
 Method | Path | Description
 ---- | ---- | ----
-PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반환
+GET | /game/vote-result/{gameSetIdx} | 세트의 투표 결과 반환
 <br>
 
 ### 1. request parameter
@@ -994,7 +994,6 @@ PATCH | /game/vote-result/{gameSetIdx}/{gameSetNo} | 세트의 투표 결과 반
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameSetIdx| path | number | true | 게임 인덱스
-gameSetNo| path | number | true | 세트 순서
 <br>
 
 ### 2. request body
