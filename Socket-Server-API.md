@@ -18,7 +18,8 @@ draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
 submit human answer | [인간 답안 제출 완료](#인간-답안-제출-완료)
 start game | [게임 시작 정보](#게임-시작-정보)
-
+get interim result | [중간 결과](#중간-결과)
+get final result | [최종 결과](#최종-결과)
 
 <br>
 
@@ -506,3 +507,66 @@ user_list[ ].user_color | number | 사용자의 color 번호
 ```
 <br>
 
+
+## 중간 결과
+
+Event Name | Description 
+---- | ----
+get interim result | 같은 대기실에 있는 클라이언트들에게 중간 결과 전송
+
+### 1. detail
+중간 결과를 출력하기 위해 <br>
+서버에서 같은 대기실에 있는 클라이언트들에게 최종 결과를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+winner | string | 이기고 있는 팀 (인간 or 유령)
+
+### 3. data 예제
+```javascript
+{
+    "winner": "인간"
+}
+```
+<br>
+
+
+## 최종 결과
+
+Event Name | Description 
+---- | ----
+get final result | 같은 대기실에 있는 클라이언트들에게 최종 결과 전송
+
+### 1. detail
+최종 결과를 출력하기 위해 <br>
+서버에서 같은 대기실에 있는 클라이언트들에게 최종 결과를 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+one_game_set_human_score | number | 첫 번째 set 의 마피아 점수
+two_game_set_human_score | number | 두 번째 set 의 마피아 점수
+three_game_set_human_score | number | 세 번째 set 의 마피아 점수
+total_game_set_human_score | number | 모든 set의 마피아 점수
+one_game_set_ghost_score | number | 첫 번째 set 의 시민 점수
+two_game_set_ghost_score | number | 두 번째 set 의 시민 점수
+three_game_set_ghost_score | number | 세 번째 set 의 시민 점수
+total_game_set_ghost_score | number | 모든 set의 시민 점수
+
+### 3. data 예제
+```javascript
+{
+    "one_game_set_human_score": 1, 
+    "two_game_set_human_score": 2, 
+    "three_game_set_human_score": 0, 
+    "total_game_set_human_score": 3,
+    "one_game_set_ghost_score": 1,
+    "two_game_set_ghost_score": 2, 
+    "three_game_set_ghost_score": 0, 
+    "total_game_set_ghost_score": 3 
+}
+```
+<br>
