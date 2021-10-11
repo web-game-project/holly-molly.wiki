@@ -760,11 +760,7 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 
 ### 5. response 예제
 ```javascript
-{
-    "game_idx": 2,
-    "game_set_idx": 1,
-    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
-}
+{}
 ```
 
 <br>
@@ -1091,9 +1087,7 @@ winner | string | 어느 팀이 이겼는지 (마피아 / 시민)
 
 ### 5. response 예제
 ```javascript
-{
-    "winner": "마피아"
-}
+{}
 ```
 
 <br>
@@ -1141,16 +1135,8 @@ total_game_set_ghost_score | number | 모든 set의 시민 점수
 
 ### 5. response 예제
 ```javascript
-{
-    ""one_game_set_human_score": 1, 
-    "two_game_set_human_score": 2, 
-    "three_game_set_human_score": 0, 
-    "total_game_set_human_score": 3,
-    "one_game_set_ghost_score": 1,
-    "two_game_set_ghost_score": 2, 
-    "three_game_set_ghost_score": 0, 
-    "total_game_set_ghost_score": 3 
-}
+{}
+
 ```
 <br>
 
