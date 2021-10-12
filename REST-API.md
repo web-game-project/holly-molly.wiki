@@ -27,14 +27,17 @@ DELETE | /game/exit | [비정상 종료](#비정상-종료)|
 
 ## 인증 관련 오류 코드
 ### 1. detail
-각 리퀘스트가 처리될 때 거치는 인증에는 총 2가지가 존재한다.<br>
+각 리퀘스트가 처리될 때 거치는 인증에는 총 3가지가 존재한다.<br>
 1. 로그인한 사용자인지 검증<br>
    /login을 제외한 모든 api가 로직이 처리되기 전 해당 인증을 거친다.
 2. 특정 대기실의 인원(방장, 방원)인지 검증<br>
    [Summary](#Summary)의 /waiting-room/user-color~/game/exit/{user-idx}가 로직이 처리되기 전 해당 인증을 거친다. <br>
+3. 대기실 리스트에서 방으로 이동할 때에 소켓이 제대로 연결되어 있는지 검증<br>
+   방 리스트 조회/방 생성/방 접속에서 로직이 처리되기 전 해당 인증을 거친다. <br>
 
 1번 인증 실패 시 status code가 401인 response가, <br>
-2번 인증 실패 시 status code가 403인 response가 전송되며 <br>
+2번 인증 실패 시 status code가 403인 response가, <br>
+3번 인증 실패 시 status code가 400인 response가 전송되며 
 request에 대한 로직은 실행되지 않는다.
 
 ### 2. response 및 예제
@@ -58,8 +61,14 @@ message | string | 예외에 대한 메시지
     "message": "대기실/게임의 참여자가 아닙니다."
 }
 ```
+<br>
 
-
+``` ❌ status code : 400 ```
+```javascript
+{
+    "message": "socket connection을 다시 해주세요."
+}
+```
 <br>
 
 ## 아이디 생성 및 접속
