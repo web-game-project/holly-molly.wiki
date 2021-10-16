@@ -189,7 +189,7 @@ user_color | string | 새로 들어온 user의 color
 {
     "user_idx" : 10,
     "user_name " : "hailie",
-    "user_color" : 1
+    "user_color" : "RED"
 }
 ```
 <br>
@@ -256,13 +256,13 @@ change member color | 같은 대기실에 있는 클라이언트들에게 바뀐
 Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 레디 상태가 변경된 user의 index
-user_color | number | user의 (변경된) 색
+user_color | string | user의 (변경된) 색
 
 ### 3. data 예제
 ```javascript
 {
     "user_idx" : 10,
-    "user_color" : 0
+    "user_color" : "ORANGE"
 }
 ```
 <br>
@@ -439,7 +439,7 @@ current_set_keyword | string | 현재 세트의 키워드
 user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
-user_list[ ].user_color | number | 사용자의 color 번호
+user_list[ ].user_color | string | 사용자의 color 번호
 
 ### 3. data 예제
 ```javascript
@@ -448,7 +448,7 @@ user_list[ ].user_color | number | 사용자의 color 번호
     "before_game_set_keyword": "카레",  
     "before_game_set_human_answer": "망고",
     "current_set_keyword":"동화", 
-    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": 1}, {}, {}]
+    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": "YELLOW"}, {}, {}]
 }
 ```
 <br>
@@ -527,14 +527,14 @@ game_set_idx | number | 첫 번째 set 인덱스
 user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
-user_list[ ].user_color | number | 사용자의 color 번호
+user_list[ ].user_color | string | 사용자의 color 번호
 
 ### 3. data 예제
 ```javascript
 {
     "game_idx": 2,
     "game_set_idx": 1,
-    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": 0}, {}, {}]
+    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": "GREEN"}, {}, {}]
 }
 ```
 <br>
