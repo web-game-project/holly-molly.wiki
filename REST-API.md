@@ -326,7 +326,7 @@ leader_idx | number | 방장 인덱스
 waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
 waiting_room_member_list[].user_idx | number | 회원의 인덱스
 waiting_room_member_list[].user_name | string | 회원의 이름
-waiting_room_member_list[].wrm_user_color | number | 회원의 색(0부터 시작)
+waiting_room_member_list[].wrm_user_color | string | 회원의 색
 waiting_room_member_list[].wrm_user_ready | boolean | 사용자의 ready 상태
 <br>
 
@@ -375,8 +375,8 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
    "room_current_member_cnt":4,
    "leader_idx":3, 
    "waiting_room_member_list":
-   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": 2, "wrm_user_ready": false},
-    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": 1, "wrm_user_ready": true}]
+   [{"user_idx": 2,"user_name: "내가마피아", "wrm_user_color": "RED", "wrm_user_ready": false},
+    {"user_idx": 12,"user_name: "초보임", "wrm_user_color": "ORANGE", "wrm_user_ready": true}]
 }
 ```
 
@@ -604,7 +604,7 @@ Name | In | Type | Required | Description
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 대기실 인덱스
-user_color | number | 색 인덱스
+user_color | string | 회원의 색
 <br>
 
 ### 3. response
@@ -620,7 +620,7 @@ Name | Type | Description
 ```javascript
 {
     "room_idx": 1,
-    "user_color": 1
+    "user_color": "RED"
 }
 ```
 <br>
@@ -821,7 +821,7 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 ```javascript
 {
     "keyword": "동화",
-    "user_role": "maifa"
+    "user_role": "human"
 }
 ```
 
