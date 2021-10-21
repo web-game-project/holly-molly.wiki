@@ -21,7 +21,8 @@ submit human answer | [인간 답안 제출 완료](#인간-답안-제출-완료
 start game | [게임 시작 정보](#게임-시작-정보)
 get interim result | [중간 결과](#중간-결과)
 get final result | [최종 결과](#최종-결과)
-
+send next turn | [다음 순서 받을 준비 완료](#다음-순서-받을-준비-완료) 
+get next turn | [다음 순서 받기](#다음-순서-받기)
 
 <br>
 
@@ -600,6 +601,58 @@ total_game_set_ghost_score | number | 모든 set의 시민 점수
     "two_game_set_ghost_score": 2, 
     "three_game_set_ghost_score": 0, 
     "total_game_set_ghost_score": 3 
+}
+```
+<br>
+
+
+## 다음 순서 받을 준비 완료
+
+Event Name | Description 
+---- | ----
+send next turn | 다음으로 그릴 순서를 받을 준비가 완료되었다는 것을 전송
+
+### 1. detail
+준비가 되었으니 다음 사람의 순서로 넘어가자는 이벤트를 서버에 전달한다.
+(참고사항: 이벤트를 호출하고 5초 내에 get next turn 이벤트를 받지 못 한다면 네트워크에 문제 생겼으므로 강제종료 -> 강제종료는 서버에서 처리)
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+room_idx | number | 방 번호
+member_count | number | 전체 멤버 수 
+
+### 3. data 예제
+```javascript
+{
+    "room_idx": 5,
+    "member_count": 5
+}
+```
+<br>
+
+
+## 다음 순서 받기
+
+Event Name | Description 
+---- | ----
+get next turn | 다음 순서로 넘어가라는 신호 받기
+
+### 1. detail
+다음 순서로 넘어가기 위해 <br>
+서버에서 같은 대기실에 있는 클라이언트들에게 "success" 문자를 전송한다. 
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 성공 메시지
+
+### 3. data 예제
+```javascript
+{
+    "message": "success"
 }
 ```
 <br>
