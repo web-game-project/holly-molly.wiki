@@ -621,12 +621,14 @@ send next turn | 다음으로 그릴 순서를 받을 준비가 완료되었다�
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 방 번호
+user_idx | number | 사용자의 인덱스
 member_count | number | 전체 멤버 수 
 
 ### 3. data 예제
 ```javascript
 {
     "room_idx": 5,
+    "user_idx": 1,
     "member_count": 5
 }
 ```
