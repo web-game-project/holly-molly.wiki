@@ -175,9 +175,9 @@ GET | /room | 필터링을 통해 대기실(방) 리스트 조회
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-room_start_row | query | number | false | 페이지 번호
-room_mode | query | list | false | 들어가고자 하는 방의 조건(난이도)("easy" / "hard")
-room_start_member_cnt | query | list | false | 들어가고자 하는 방의 조건(시작 인원, 4 / 5 / 6)
+page | query | number | false | 페이지 번호
+room_mode | query | string | false | 들어가고자 하는 방의 조건(난이도)("easy" / "hard")
+room_start_member_cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
 <br>
 
 ### 2. request body
