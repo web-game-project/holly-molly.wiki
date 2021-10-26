@@ -98,6 +98,7 @@ Name | Type | Description
 ---- | ---- | ----
 access_token | string | jwt 토큰(암호화된 user_idx와 user_name)
 refresh_token | string | jwt 토큰
+user_idx | number | user_idx
 <br>
 
 ### 4. request 예제
@@ -112,7 +113,8 @@ refresh_token | string | jwt 토큰
 ```javascript
 {
     "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkeCI6MzB9.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE",
-    "refresh_token": "eyJ1c2VyX2lkeCI6MzB9sInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiI.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE"
+    "refresh_token": "eyJ1c2VyX2lkeCI6MzB9sInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiI.Dm35XWRFwMbPr21HtUKg0Wc5Z07TMrW3nuyL5G7ckxE",
+    "user_idx": 1
 }
 ```
 
@@ -174,8 +176,8 @@ GET | /room | 필터링을 통해 대기실(방) 리스트 조회
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 room_start_row | query | number | false | 페이지 번호
-room_mode | query | string | false | 들어가고자 하는 방의 조건(난이도)(easy / hard)
-room_start_member_cnt | query | number | false | 들어가고자 하는 방의 조건(시작 인원)
+room_mode | query | list | false | 들어가고자 하는 방의 조건(난이도)("easy" / "hard")
+room_start_member_cnt | query | list | false | 들어가고자 하는 방의 조건(시작 인원, 4 / 5 / 6)
 <br>
 
 ### 2. request body
