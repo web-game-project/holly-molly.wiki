@@ -445,7 +445,7 @@ user_list[ ].user_color | string | 사용자의 color 번호
 ### 3. data 예제
 ```javascript
 {
-    "before_game_set_img": "이미지url",
+    "before_game_set_img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA6oAAAIACAIAAAAE7gZ1AAA...",
     "before_game_set_keyword": "카레",  
     "before_game_set_human_answer": "망고",
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": "YELLOW"}, {}, {}]
