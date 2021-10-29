@@ -14,7 +14,7 @@ PATCH | /waiting-room/user-color | [색 변경](#색-변경)|
 PATCH | /waiting-room/user-ready | [준비 상태 변경](#준비-상태-변경)|
 DELETE | /waiting-room/exit/{waitingRoomIdx} | [대기실 나가기](#대기실-나가기)|
 POST | /game/start | [게임 시작](#게임-시작)|
-GET | /game/member/{gameIdx} | [게임 멤버 정보 조회](#게임-멤버-정보-조회)|
+GET | /game/member/{gameSetIdx} | [게임 멤버 정보 조회](#게임-멤버-정보-조회)|
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전체-결과-조회)|
@@ -780,13 +780,13 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 ## 게임 멤버 정보 조회
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/member/{gameIdx} | 대기실에서 게임을 시작하면 게임 정보 추가, 방장이 게임 시작 버튼을 누른 경우.
+GET | /game/member/{gameSetIdx} | 대기실에서 게임을 시작하면 게임 정보 추가, 방장이 게임 시작 버튼을 누른 경우.
 
 1. request parameter 
 
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
-gameIdx | path| number | true | 게임 인덱스
+gameSetIdx | path| number | true | 게임 세트 인덱스
 <br>
 
 ### 2. request body
