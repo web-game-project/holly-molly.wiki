@@ -437,6 +437,7 @@ Name | Type | Description
 before_game_set_img | string | 이전 세트의 그림판 사진
 before_game_set_human_answer | string | 이전 세트의 인간이 입력한 답안
 before_game_set_keyword | string | 이전 세트의 키워드
+current_game_set_idx | number | 이번 세트의 인덱스
 user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
@@ -448,6 +449,7 @@ user_list[ ].user_color | string | 사용자의 color 번호
     "before_game_set_img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA6oAAAIACAIAAAAE7gZ1AAA...",
     "before_game_set_keyword": "카레",  
     "before_game_set_human_answer": "망고",
+    "current_game_set_idx ": 30,
     "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": "YELLOW"}, {}, {}]
 }
 ```
