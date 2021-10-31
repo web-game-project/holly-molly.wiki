@@ -19,6 +19,7 @@ POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전체-결과-조회)|
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
+PATCH | /game/set/image/{gameSetIdx} | [세트 이미지 저장](#세트-이미지-저장)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
 DELETE | /game/final/{gameIdx} | [최종 결과 및 게임 종료](#최종-결과-및-게임-종료)|
 DELETE | /game/exit | [비정상 종료](#비정상-종료)|
@@ -1030,6 +1031,50 @@ message | string | 예외에 대한 메시지(인간이 아님)
 ```
 
 <br>
+
+## 세트 이미지 저장
+Method | Path | Description
+---- | ---- | ----
+PATCH | /game/set/image/{gameSetIdx} | 인간이 입력한 답안을 저장, 시간 내에 입력 안했을 시에도 빈값을 전송
+<br>
+
+### 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+gameSetIdx | path| number | true | 게임 세트 인덱스
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+set_image| file | 게임 세트의 그림 이미지
+<br>
+
+### 3. response
+
+``` ✔️ status code : 201 ```
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 4. request 예제
+```javascript
+{
+    "set_image": "13.png",
+}
+```
+<br>
+
+### 5. response 예제
+```javascript
+{}
+```
+
+<br>
+
 
 ## 중간 결과
 Method | Path | Description
