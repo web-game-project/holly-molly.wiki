@@ -110,7 +110,6 @@ room_start_member_cnt | number | 수정한 방의 게임 시작 인원 (정원)
 {
     "room_name": "초보자 환영",
     "room_mode": "easy",
-    "room_private": false,
     "room_start_member_cnt": 5
 }
 ```
