@@ -781,7 +781,7 @@ message | string | 예외에 대한 메시지(방장이 아니라 게임을 시�
 ## 게임 멤버 정보 조회
 Method | Path | Description
 ---- | ---- | ----
-GET | /game/member/{gameSetIdx} | 대기실에서 게임을 시작하면 게임 정보 추가, 방장이 게임 시작 버튼을 누른 경우.
+GET | /game/member/{gameSetIdx} | 게임 세트에 대한 멤버 정보 조회
 
 1. request parameter 
 
