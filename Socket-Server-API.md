@@ -528,6 +528,7 @@ game_idx | number | 게임 시작했을 때의 게임 인덱스
 game_set_idx | number | 첫 번째 set 인덱스
 user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
+user_list[ ].user_name | string | 사용자의 이름
 user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | string | 사용자의 color 번호
 
@@ -536,7 +537,7 @@ user_list[ ].user_color | string | 사용자의 color 번호
 {
     "game_idx": 2,
     "game_set_idx": 1,
-    "user_list": [{"user_idx": 1, "game_member_order": 2, "user_color": "GREEN"}, {}, {}]
+    "user_list": [{"user_idx": 1, "user_name": "헬로", "game_member_order": 2, "user_color": "GREEN"}, {}, {}]
 }
 ```
 <br>
