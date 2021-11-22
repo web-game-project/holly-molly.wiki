@@ -442,6 +442,7 @@ user_list[ ] | list | 게임방의 멤버들의 목록
 user_list[ ].user_idx | number | 사용자의 인덱스
 user_list[ ].game_member_order | number | 사용자의 순서
 user_list[ ].user_color | string | 사용자의 color 번호
+user_list[ ].user_name | string | 사용자의 이름
 
 ### 3. data 예제
 ```javascript
@@ -450,7 +451,7 @@ user_list[ ].user_color | string | 사용자의 color 번호
     "before_game_set_keyword": "카레",  
     "before_game_set_human_answer": "망고",
     "current_game_set_idx ": 30,
-    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": "YELLOW"}, {}, {}]
+    "user-list": [{"user_idx": 1, "game_member_order": 2, "user_color": "YELLOW", "user_name": "닉네임1"}, {}, {}]
 }
 ```
 <br>
