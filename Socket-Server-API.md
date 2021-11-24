@@ -558,12 +558,12 @@ get interim result | 같은 대기실에 있는 클라이언트들에게 중간 
 
 Name | Type | Description
 ---- | ---- | ----
-winner | string | 이기고 있는 팀 (인간 or 유령)
+winner | string | 이기고 있는 팀 (human or ghost or same)
 
 ### 3. data 예제
 ```javascript
 {
-    "winner": "인간"
+    "winner": "human"
 }
 ```
 <br>
