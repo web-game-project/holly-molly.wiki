@@ -554,7 +554,7 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 ## 방 삭제
 Method | Path | Description
 ---- | ---- | ----
-DELETE| /room/{roomIdx} | 대기실에서 사용자가 색을 변경하고자 하는 경우
+DELETE| /room/{roomIdx} |대기실 삭제
 <br>
 
 ### 1. request parameter
@@ -576,6 +576,22 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
+<br>
+
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방 삭제 못하는 이유(방 정보 수정 권한이 없음-방장이 아님)
+<br>
+
+
+``` ❌ status code : 400 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 방 삭제 못 하는 이유(플레이어가 방에 남아있음)
 <br>
 
 ### 4. request 예제
@@ -804,15 +820,6 @@ Name | Type | Description
 ---- | ---- | ----
 keyword | string | 첫 번째 판의 키워드
 user_role | string | 게임의 사용자 역할
-<br>
-
-
-``` ❌ status code : 403 ```
-
-Name | Type | Description
----- | ---- | ----
-message | string | 예외에 대한 메시지(방장이 아니라 게임을 시작할 권한이 없음)
-
 <br>
 
 
