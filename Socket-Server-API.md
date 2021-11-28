@@ -258,7 +258,7 @@ change member color | 같은 대기실에 있는 클라이언트들에게 바뀐
 Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 레디 상태가 변경된 user의 index
-user_color | string | user의 (변경된) 색
+before_color | string | user의 변경 전의 색
 
 ### 3. data 예제
 ```javascript
