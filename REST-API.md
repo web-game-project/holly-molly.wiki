@@ -1094,6 +1094,7 @@ GET | /game/interim-result/{gameIdx} | 게임 중간 결과 반환
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx| path | number | true | 게임 인덱스
+room_idx | query | number | true | 방 인덱스 
 <br>
 
 ### 2. request body
@@ -1109,6 +1110,16 @@ Name | Type | Description
 Name | Type | Description
 ---- | ---- | ----
 <br>
+
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(방만 중간 결과를 조회해서 다른 사용자들에게 보내줌)
+
+<br>
+
 
 ### 4. request 예제
 ```javascript
@@ -1135,6 +1146,7 @@ DELETE | /game/final/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx| path | number | true | 게임 인덱스
+room_idx | query | number | true | 방 인덱스 
 <br>
 
 ### 2. request body
@@ -1150,6 +1162,16 @@ Name | Type | Description
 Name | Type | Description
 ---- | ---- | ----
 <br>
+
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(방만 최종 결과를 조회해서 다른 사용자들에게 보내줌)
+
+<br>
+
 
 ### 4. request 예제
 ```javascript
@@ -1187,6 +1209,7 @@ Name | Type | Description
 Name | Type | Description
 ---- | ---- | ----
 <br>
+
 
 ### 4. request 예제
 ```javascript
