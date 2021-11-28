@@ -1094,7 +1094,6 @@ GET | /game/interim-result/{gameIdx} | 게임 중간 결과 반환
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx| path | number | true | 게임 인덱스
-room_idx | query | number | true | 방 인덱스 
 <br>
 
 ### 2. request body
@@ -1146,7 +1145,6 @@ DELETE | /game/final/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반
 Name | In | Type | Required | Description
 ---- | ---- | ---- | ---- | ----
 gameIdx| path | number | true | 게임 인덱스
-room_idx | query | number | true | 방 인덱스 
 <br>
 
 ### 2. request body
