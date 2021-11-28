@@ -21,7 +21,7 @@ GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
 PATCH | /game/set/image/{gameSetIdx} | [세트 이미지 저장](#세트-이미지-저장)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
-DELETE | /game/final-result/{gameIdx} | [최종 결과 및 게임 종료](#최종-결과-및-게임-종료)|
+DELETE | /game/final/{gameIdx} | [최종 결과 및 게임 종료](#최종-결과-및-게임-종료)|
 DELETE | /game/exit | [비정상 종료](#비정상-종료)|
 
 <br>
@@ -1137,7 +1137,7 @@ message | string | 예외에 대한 메시지(방만 중간 결과를 조회해�
 ## 최종 결과 및 게임 종료
 Method | Path | Description
 ---- | ---- | ----
-DELETE | /game/final-result/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반환하는 이벤트 호출 및 게임 종료
+DELETE | /game/final/{gameIdx} | 모든 게임이 끝나고 최종 결과를 반환하는 이벤트 호출 및 게임 종료
 <br>
 
 ### 1. request parameter
