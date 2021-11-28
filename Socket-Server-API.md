@@ -627,13 +627,15 @@ Name | Type | Description
 room_idx | number | 방 번호
 user_idx | number | 사용자의 인덱스
 member_count | number | 전체 멤버 수 
+draw_order | number | 그림 순서
 
 ### 3. data 예제
 ```javascript
 {
     "room_idx": 5,
     "user_idx": 1,
-    "member_count": 5
+    "member_count": 5,
+    "draw_order": 1
 }
 ```
 <br>
@@ -653,12 +655,12 @@ get next turn | 다음 순서로 넘어가라는 신호 받기
 
 Name | Type | Description
 ---- | ---- | ----
-message | string | 성공 메시지
+data| string | 성공 메시지
 
 ### 3. data 예제
 ```javascript
 {
-    "message": "success"
+    "data": "success"
 }
 ```
 <br>
