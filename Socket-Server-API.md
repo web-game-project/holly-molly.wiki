@@ -259,12 +259,14 @@ Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 레디 상태가 변경된 user의 index
 before_color | string | user의 변경 전의 색
+current_color | string | user의 변경된 색
 
 ### 3. data 예제
 ```javascript
 {
     "user_idx" : 10,
-    "user_color" : "ORANGE"
+    "before_color" : "ORANGE",
+    "current_color" : "YELLOW"
 }
 ```
 <br>
