@@ -7,6 +7,7 @@ POST | /login/refresh | [access token 갱신](#access-token-갱신) |
 GET | /room | [방 리스트 조회](#방-리스트-조회) |
 POST | /room | [방 생성](#방-생성) |
 POST | /room/{type} | [방 접속](#방-접속)
+GET | /room/{roomIdx} | [방 초기 정보 조회](#방-초기-정보-조회)
 GET | /room/info/{roomIdx} | [대기실 정보 조회](#대기실-정보-조회)|
 PUT | /room/info | [대기실 정보 수정](#대기실-정보-수정)|
 DELETE | /room/{roomIdx} | [방 삭제](#방-삭제)|
@@ -321,17 +322,6 @@ room_start_member_cnt | number | false | 들어가고자 하는 방의 조건(�
 
 Name | Type | Description
 ---- | ---- | ----
-room_idx | number | 대기실 인덱스
-room_name | string | 대기실 제목
-room_code | string | 대기실 초대 코드
-room_start_member_cnt | number | 게임 시작 인원(정원)
-room_current_member_cnt | number | 게임 현재 인원
-leader_idx | number | 방장 인덱스
-waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
-waiting_room_member_list[].user_idx | number | 회원의 인덱스
-waiting_room_member_list[].user_name | string | 회원의 이름
-waiting_room_member_list[].wrm_user_color | string | 회원의 색
-waiting_room_member_list[].wrm_user_ready | boolean | 사용자의 ready 상태
 <br>
 
 
@@ -366,6 +356,65 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
     "room_mode": "easy",
     "room-start-member-cnt": 6
 }
+```
+<br>
+
+### 5. response 예제
+```javascript
+{
+}
+```
+
+<br>
+
+## 방 초기 정보 조회
+Method | Path | Description
+---- | ---- | ----
+GET | /room/{roomIdx} | 방 출력 시 필요한 모든 초기 정보 조회
+<br>
+
+### 1. request parameter
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+roomIdx | path | number | true | 대기실 인덱스
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 3. response
+
+``` ✔️ status code : 200 ```
+
+Name | Type | Description
+---- | ---- | ----
+room_idx | number | 대기실 인덱스
+room_name | string | 대기실 제목
+room_code | string | 대기실 초대 코드
+room_start_member_cnt | number | 게임 시작 인원(정원)
+room_current_member_cnt | number | 게임 현재 인원
+leader_idx | number | 방장 인덱스
+waiting_room_member_list[] | list | 대기실에 들어와 있는 회원 정보 리스트, 방장을 포함한다.
+waiting_room_member_list[].user_idx | number | 회원의 인덱스
+waiting_room_member_list[].user_name | string | 회원의 이름
+waiting_room_member_list[].wrm_user_color | string | 회원의 색
+waiting_room_member_list[].wrm_user_ready | boolean | 사용자의 ready 상태
+<br>
+
+
+``` ❌ status code : 400 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 에러 발생 이유
+<br>
+
+### 4. request 예제
+```javascript
 ```
 <br>
 
