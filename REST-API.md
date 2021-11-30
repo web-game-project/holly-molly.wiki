@@ -255,7 +255,6 @@ room_start_member_cnt | number | 게임 시작 인원(정원)
 Name | Type | Description
 ---- | ---- | ----
 room_idx | number | 생성된 방의 인덱스
-room_code | string | 생성된 방의 초대코드
 <br>
 
 ### 4. request 예제
@@ -272,8 +271,7 @@ room_code | string | 생성된 방의 초대코드
 ### 5. response 예제
 ```javascript
 {
-    "room_idx": "1",
-    "room_code": "DAK212S"
+    "room_idx": "1"
 }
 ```
 
@@ -322,6 +320,7 @@ room_start_member_cnt | number | false | 들어가고자 하는 방의 조건(�
 
 Name | Type | Description
 ---- | ---- | ----
+room_idx | number | true | 들어가고자 하는 방의 인덱스
 <br>
 
 
@@ -362,6 +361,7 @@ message | string | 방에 입장하지 못하는 이유(인원이 꽉 차있거�
 ### 5. response 예제
 ```javascript
 {
+    "room_idx": 1,
 }
 ```
 
