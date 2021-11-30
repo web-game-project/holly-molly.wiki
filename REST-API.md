@@ -1008,10 +1008,10 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
-vote_rank[] | list | 득표수 순위(후보) 리스트
-vote_rank[].user_idx | number | 사용자 인덱스
-vote_rank[].user_name | string | 사용자 이름
-vote_rank[].game_rank_no | number | 득표 순위
+vote_result[] | list | 투표 결과 리스트
+vote_result[].user_idx | number | 사용자 인덱스
+vote_result[].user_name | string | 사용자 이름
+vote_result[].vote_cnt| number | 득표 수
 <br>
 
 ``` ❌ status code : 403 ```
@@ -1030,7 +1030,18 @@ message | string | 예외에 대한 메시지(인간이 아님)
 ### 5. response 예제
 ```javascript
 {
-    "vote_rank": [{"user_idx": 1, "user_name": "홍길동", "game_rank_no": 2}, {}, ...]
+    "vote_result": [
+        {
+            "user_idx": 221,
+            "user_name": "테스트1",
+            "vote_cnt": 2
+        },
+        {
+            "user_idx": 222,
+            "user_name": "테스트2",
+            "vote_cnt": 1
+        }
+    ]
 }
 ```
 
