@@ -593,6 +593,8 @@ one_game_set_ghost_score | number | 첫 번째 set 의 시민 점수
 two_game_set_ghost_score | number | 두 번째 set 의 시민 점수
 three_game_set_ghost_score | number | 세 번째 set 의 시민 점수
 total_game_set_ghost_score | number | 모든 set의 시민 점수
+human_color | string | 인간 유저의 색
+human_name | string | 인간 유저의 이름
 
 ### 3. data 예제
 ```javascript
@@ -604,7 +606,9 @@ total_game_set_ghost_score | number | 모든 set의 시민 점수
     "one_game_set_ghost_score": 1,
     "two_game_set_ghost_score": 2, 
     "three_game_set_ghost_score": 0, 
-    "total_game_set_ghost_score": 3 
+    "total_game_set_ghost_score": 3,
+    "human_color": "RED",
+    "human_name": "테스트"
 }
 ```
 <br>
