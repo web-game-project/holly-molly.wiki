@@ -867,7 +867,7 @@ Name | Type | Description
 
 Name | Type | Description
 ---- | ---- | ----
-keyword | string | 첫 번째 판의 키워드
+keyword | string | 해당 세트에 대한 키워드
 user_role | string | 게임의 사용자 역할
 <br>
 
