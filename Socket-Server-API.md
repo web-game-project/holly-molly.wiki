@@ -308,17 +308,13 @@ chat | 특정 클라이언트가 메시지 전송
 
 Name | Type | Description
 ---- | ---- | ----
-room_idx| number | 발신자의 room index
-user_idx | number | 발신자 index
-user_name | string | 발신자 이름
+user_color | string | 발신자 색
 msg | string | 전송할 메시지
 
 ### 3. data 예제
 ```javascript
 {
-    "room_idx" : 1,
-    "user_idx" : 10,
-    "user_name" : "hailie",
+    "user_color" : "#FFFFFF",
     "msg" : "누가 봐도 j가 사람이다!!!"
 }
 ```
@@ -340,6 +336,7 @@ Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 발신자 index
 user_name | string | 발신자 이름
+user_color | string | 발신자 색
 msg | string | 전송할 메시지
 
 ### 3. data 예제
@@ -347,6 +344,7 @@ msg | string | 전송할 메시지
 {
     "user_idx" : 10,
     "user_name" : "hailie",
+    "user_color" : "#FFFFFF",
     "msg" : "누가 봐도 j가 사람이다!!!"
 }
 ```
