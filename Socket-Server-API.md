@@ -210,11 +210,13 @@ exit room| 같은 대기실/게임방에 있던 클라이언트들에게 퇴장�
 Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 나간 user의 index
+user_color | string | 나간 user의 color
 
 ### 3. data 예제
 ```javascript
 {
-    "user_idx" : 10
+    "user_idx" : 10,
+    "user_color": "RED"
 }
 ```
 <br>
