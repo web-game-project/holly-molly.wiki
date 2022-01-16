@@ -17,6 +17,7 @@ draw | [그림 좌표 전송](#그림-좌표-전송)
 draw | [그림 좌표 받기](#그림-좌표-받기)
 start set | [세트 시작](#세트-시작)
 vote | [투표 결과](#투표-결과)
+wait human answer | [인간 답안 제출 대기](#인간-답안-제출-대기)
 submit human answer | [인간 답안 제출 완료](#인간-답안-제출-완료)
 start game | [게임 시작 정보](#게임-시작-정보)
 get interim result | [중간 결과](#중간-결과)
@@ -487,6 +488,31 @@ vote_rank[].game_rank_no | number | 득표 순위
 <br>
 
 
+## 인간 답안 제출 대기
+
+Event Name | Description 
+---- | ----
+wait human answer | 게임방의 클라이언트들(유령)이 서버에게 인간의 답안 제출을 기다리고 있다고 알림 
+
+### 1. detail
+(게임의 인간이 답안을 제출할 타이밍일 때) <br>
+게임방의 클라이언트(유령)이 인간의 답안 제출을 기다리고 있음을 서버에게 알리기 위해 전송한다.
+
+### 2. data
+
+Name | Type | Description
+---- | ---- | ----
+game_set_idx | number | 게임 세트 인덱스
+
+### 3. data 예제
+```javascript
+{ 
+   "game_set_idx": 1536 
+}
+```
+<br>
+
+
 ## 인간 답안 제출 완료
 
 Event Name | Description 
@@ -521,7 +547,8 @@ start game | 모든 클라이언트들에게 게임 정보 전달
 
 ### 1. detail
 게임을 시작할 때 생성되는 정보를 전달하기 위해  <br>
-서버에서 같은 대기실에 있는 모든 클라이언트들에게 새로 생성된 대기실 정보를 전송한다.
+서버에서 같은 대기실에 있는 모든 클라이언트들에게 새로 생성된 대기실 정보를 전송한다. <br>
+()
 
 ### 2. data
 
