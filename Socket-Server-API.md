@@ -212,12 +212,14 @@ Name | Type | Description
 ---- | ---- | ----
 user_idx | number | 나간 user의 index
 user_color | string | 나간 user의 color
+user_name | string | 나간 user의 name
 
 ### 3. data 예제
 ```javascript
 {
     "user_idx" : 10,
-    "user_color": "RED"
+    "user_color": "RED",
+    "user_name": "테스트"
 }
 ```
 <br>
