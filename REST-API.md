@@ -19,6 +19,7 @@ GET | /game/member/{gameSetIdx} | [게임 멤버 정보 조회](#게임-멤버-�
 POST | /game/set | [세트 시작](#세트-시작)|
 POST | /game/vote | [투표](#투표)|
 GET | /game/vote-result/{gameSetIdx} | [투표 전체 결과 조회](#투표-전체-결과-조회)|
+GET | /game/keyword-length/{gameSetIdx} | [제시어 힌트](#제시어-힌트)|
 PATCH | /game/human-keyword | [인간 제시어 입력](#인간-제시어-입력)|
 PATCH | /game/set/image/{gameSetIdx} | [세트 이미지 저장](#세트-이미지-저장)|
 GET | /game/interim-result/{gameIdx} | [중간 결과](#중간-결과)|
@@ -544,62 +545,6 @@ message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한�
 <br>
 
 
-## 대기실 정보 수정
-Method | Path | Description
----- | ---- | ----
-PUT | /room/info | 대기실 정보 수정
-<br>
-
-### 1. request parameter
-
-Name | In | Type | Required | Description
----- | ---- | ---- | ---- | ----
-<br>
-
-### 2. request body
-
-Name | Type | Description
----- | ---- | ----
-room_idx | number | 대기실 인덱스
-room_name | string | 대기실 제목
-room_mode | string | 대기실 난이도 (easy/hard)
-room_start_member_cnt | number | 대기실 시작 인원 (정원)
-<br>
-
-### 3. response
-
-``` ✔️ status code : 201 ```
-
-Name | Type | Description
----- | ---- | ----
-<br>
-
-
-``` ❌ status code : 403 ```
-
-Name | Type | Description
----- | ---- | ----
-message | string | 방 정보 수정 못하는 이유(방 정보 수정 권한이 없음-방장이 아님)
-<br>
-
-### 4. request 예제
-```javascript
-{
-    "room_idx": 2,
-    "room_name": "어서오세요", 
-    "room_mode": "easy", 
-    "room_start_member_cnt": 5
-}
-```
-<br>
-
-## 5. response 예제
-```javascript
-{}
-```
-<br>
-
-
 ## 방 삭제
 Method | Path | Description
 ---- | ---- | ----
@@ -1042,6 +987,56 @@ message | string | 예외에 대한 메시지(인간이 아님)
             "vote_cnt": 1
         }
     ]
+}
+```
+
+<br>
+
+## 제시어 힌트
+Method | Path | Description
+---- | ---- | ----
+GET | /game/keyword-length/{gameSetIdx} | 인간이 유령에게 제공되는 키워드의 글자 수를 조회
+<br>
+
+### 1. request parameter 
+
+Name | In | Type | Required | Description
+---- | ---- | ---- | ---- | ----
+gameSetIdx | path | number | true | 게임 세트 인덱스
+<br>
+
+### 2. request body
+
+Name | Type | Description
+---- | ---- | ----
+<br>
+
+### 3. response
+
+``` ✔️ status code : 200 ```
+
+Name | Type | Description
+---- | ---- | ----
+length | number | 유령에게 제공되는 키워드의 글자 수
+<br>
+
+``` ❌ status code : 403 ```
+
+Name | Type | Description
+---- | ---- | ----
+message | string | 예외에 대한 메시지(인간이 아님)
+
+<br>
+
+### 4. request 예제
+```javascript
+```
+<br>
+
+### 5. response 예제
+```javascript
+{
+    "length": 5
 }
 ```
 
